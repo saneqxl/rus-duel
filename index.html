@@ -2350,55 +2350,6 @@
   }, { passive: true });
 })();
 </script>
-<!-- ============ ПАУЗА ТАЙМЕРА И СБРОС ПАРТИИ ============ -->
-<style>
-  #match-control-bar {
-    display: none;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 0 auto 16px;
-    padding: 10px 14px;
-    background: rgba(30, 33, 41, 0.9);
-    border: 1px solid rgba(201, 168, 106, 0.35);
-    border-radius: 10px;
-    max-width: 680px;
-  }
-  .mc-btn {
-    background: #232732;
-    color: #c9a86a;
-    border: 1px solid rgba(201, 168, 106, 0.5);
-    border-radius: 8px;
-    padding: 7px 14px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .mc-btn:hover { background: rgba(201, 168, 106, 0.15); }
-  .mc-btn.danger { color: #e87a7a; border-color: rgba(232, 122, 122, 0.45); }
-  .mc-btn.danger:hover { background: rgba(140, 45, 45, 0.25); }
-
-  /* Ширма паузы (закрывает вопрос от подглядывания) */
-  #pause-curtain {
-    position: fixed;
-    inset: 0;
-    background: rgba(12, 14, 18, 0.94);
-    backdrop-filter: blur(12px);
-    z-index: 9998;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    color: #f0ede6;
-  }
-  #pause-curtain.active { display: flex; }
-</style>
-
 <div id="pause-curtain">
   <div style="font-size:48px;margin-bottom:10px;">⏳</div>
   <h3 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#c9a86a;margin:0 0 8px;">Партия на паузе</h3>
@@ -2408,71 +2359,6 @@
     <button type="button" class="mp-btn red" onclick="abortToSettings()">⚙️ В настройки / Сбросить</button>
   </div>
 </div>
-
-<script>
-(function() {
-  var isPaused = false;
-
-  // Если только что нажали «Сбросить», сразу прокручиваем к настройкам стола
-  if (sessionStorage.getItem('scroll_to_setup')) {
-    sessionStorage.removeItem('scroll_to_setup');
-    setTimeout(function() {
-      var d = document.getElementById('duel');
-      if (d) d.scrollIntoView({ behavior: 'auto', block: 'start' });
-    }, 150);
-  }
-
-  // Встраиваем панель кнопок в игровой стол
-  var duelSec = document.getElementById('duel') || document.querySelector('.duel-section');
-  var bar = document.createElement('div');
-  bar.id = 'match-control-bar';
-  bar.innerHTML =
-    '<button type="button" class="mc-btn" id="btn-pause-match" onclick="toggleGamePause()">⏸ Пауза</button>' +
-    '<button type="button" class="mc-btn danger" onclick="abortToSettings()">⚙️ Сбросить партию / Настройки</button>';
-
-  if (duelSec) {
-    var board = duelSec.querySelector('[id*="board"], [id*="game"], .scoreboard') || duelSec.firstElementChild;
-    if (board && board.parentNode) {
-      board.parentNode.insertBefore(bar, board);
-    } else {
-      duelSec.appendChild(bar);
-    }
-  }
-
-  // Показываем панель только во время активной партии
-  setInterval(function() {
-    var setupEl = document.getElementById('setup-screen') || document.getElementById('game-setup') || document.querySelector('[id*="setup"]');
-    if (setupEl) {
-      var setupHidden = setupEl.classList.contains('hidden') || setupEl.style.display === 'none' || window.getComputedStyle(setupEl).display === 'none';
-      bar.style.display = setupHidden ? 'flex' : 'none';
-    } else {
-      bar.style.display = 'flex';
-    }
-  }, 400);
-
-  window.toggleGamePause = function() {
-    isPaused = !isPaused;
-    var curtain = document.getElementById('pause-curtain');
-    var btn = document.getElementById('btn-pause-match');
-    if (isPaused) {
-      if (typeof window.extPauseTimer === 'function') window.extPauseTimer();
-      curtain.classList.add('active');
-      if (btn) btn.textContent = '▶ Продолжить';
-    } else {
-      curtain.classList.remove('active');
-      if (btn) btn.textContent = '⏸ Пауза';
-      if (typeof window.extResumeTimer === 'function') window.extResumeTimer();
-    }
-  };
-
-  window.abortToSettings = function() {
-    if (!confirm('Завершить текущую партию и вернуться к настройкам?')) return;
-    if (typeof window.extResetTimer === 'function') window.extResetTimer();
-    sessionStorage.setItem('scroll_to_setup', '1');
-    location.reload();
-  };
-})();
-</script>
 <!-- ============ РАЗВЁРТКА КОРОБКИ ДЛЯ ПЕЧАТИ (А4) ============ -->
 <style>
   #box-template-print-area {

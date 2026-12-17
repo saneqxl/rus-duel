@@ -542,10 +542,95 @@
     show($('setup-screen'), false); show($('game-screen'), true);
   }
   function resumeGame() {
-    showGame();
-    if (state.phase === 'question' && state.timerMode > 0) resumeTimer();
-    updateTurnbar(); updateIntrigue();
+  // 1. Добавляем новых игроков или убираем лишних, сохраняя очки текущих
+  if (setup.count > state.players.length) {
+    for (var i = state.players.length; i < setup.count; i++) {
+      var pObj = newPlayer(setup.names[i] || ('Игрок ' + (i + 1)));
+      if (typeof assignGramota === 'function' && setup.gramoty) {
+        pObj.gramota = assignGramota(i);
+      }
+      state.players.push(pObj);
+    }
+  } else if (setup.count < state.players.length) {
+    state.players.length = setup.count;
+    if (state.active >= setup.count) state.active = 0;
   }
+
+  // 2. Обновляем имена, цель победы, режим игры, указы и таймер
+  for (var j = 0; j < state.players.length; j++) {
+    state.players[j].name = setup.names[j] || ('Игрок ' + (j + 1));
+  }
+  state.target = setup.target;
+  state.mode = setup.mode;
+  state.decrees = setup.decrees;
+  // Обработка переключателя «Тайные грамоты» на лету
+  if (setup.gramoty && state.players.length >= 2) {
+    var pool = (typeof SECRET_CHARTERS !== 'undefined' ? SECRET_CHARTERS : (typeof GRAMOTY !== 'undefined' ? GRAMOTY : [])).slice();
+    for (var g = 0; g < state.players.length; g++) {
+      if (!state.players[g].gramota) {
+        if (typeof assignGramota === 'function') {
+          state.players[g].gramota = assignGramota(g);
+        } else if (pool.length) {
+          var rIdx = Math.floor(Math.random() * pool.length);
+          state.players[g].gramota = pool.splice(rIdx, 1)[0];
+        }
+      }
+    }
+  } else {
+    for (var g2 = 0; g2 < state.players.length; g2++) {
+      state.players[g2].gramota = null;
+    }
+  }
+  state.timerMode = setup.timer;
+  state.timeLeft = setup.timer * 1000;
+
+  // 3. Возвращаемся на игровой экран и полностью перерисовываем табло и стол
+  showGame();
+  applyMode();
+
+  if (typeof buildScoreboard === 'function') buildScoreboard();
+  if (typeof renderScoreboard === 'function') renderScoreboard();
+  if (typeof updateScoreboard === 'function') updateScoreboard();
+  if (typeof updateDecks === 'function') updateDecks();
+  updateTurnbar();
+  updateIntrigue();
+
+  // Обновляем цифры таймера и запускаем его, если открыт вопрос
+  if (state.timerMode === 0) {
+    resetTimerDisplay();
+  } else if (state.phase === 'question') {
+    startTimer(state.timerMode);
+  } else {
+    resetTimerDisplay();
+  }
+
+  toast('Настройки применены к текущей партии');
+}
+// Пауза по клику прямо на круглый таймер в центре панели
+(function bindCircleTimerPause() {
+  var paused = false;
+  document.addEventListener('click', function(e) {
+    // Ловим клик по кружку таймера (рядом с кнопкой «Статистика партии»)
+    var ring = e.target.closest('[class*="timer"], [id*="timer"]');
+    if (!ring || state.screen !== 'game' || state.timerMode === 0) return;
+    if (state.phase !== 'question') {
+      toast('Таймер запустится, когда вытянете карту');
+      return;
+    }
+    paused = !paused;
+    if (paused) {
+      pauseTimer();
+      ring.style.opacity = '0.5';
+      toast('⏸ Таймер на паузе (нажмите на кружок ещё раз, чтобы продолжить)');
+    } else {
+      resumeTimer();
+      ring.style.opacity = '1';
+      toast('▶ Отсчёт продолжен');
+    }
+  });
+})();
+
+
   function applyMode() {
     document.body.classList.toggle('live-mode', isLive());
     show($('live-col'), isLive());
@@ -899,16 +984,18 @@ window.extResetTimer = resetTimerDisplay;
   }
   function setHintText(t) { setText('game-hint', t); }
   function setPlaceholder(mode, sub) {
-    if (mode === 'over') {
-      setUse('ph-orn-use', '#i-crown'); setText('ph-title', 'Партия завершена');
-      setText('ph-sub', sub || ''); show($('ph-btn'), true);
-    } else {
-      setUse('ph-orn-use', isLive() ? '#i-hand' : '#o-star');
-      setText('ph-title', isLive() ? 'Ждём номер карты' : 'Вытяните карту');
-      setText('ph-sub', sub || (isLive() ? 'Соперник тянет бумажную карту и нажимает её номер на панели сверху.' : 'Выберите любую из четырёх стопок — или доверьтесь жребию «Вызова судьбы».'));
-      show($('ph-btn'), false);
-    }
+  if (mode === 'over') {
+    setUse('ph-orn-use', '#i-crown'); setText('ph-title', 'Партия завершена');
+    setText('ph-sub', sub || ''); show($('ph-btn'), true);
+  } else {
+    setUse('ph-orn-use', isLive() ? '#i-hand' : '#o-star');
+    setText('ph-title', isLive() ? 'Ждём номер карты' : 'Вытяните карту');
+    setText('ph-sub', sub || (isLive() ? 'Соперник тянет бумажную карту и нажимает её номер на панели сверху.' : 'Выберите любую из четырёх стопок — или доверьтесь жребию «Вызова судьбы».'));
+    show($('ph-btn'), false);
   }
+  show($('grade-rubric'), false);
+  show($('grade-cap'), false);
+}
   function renderValueChips() {
     var max = maxOf(), eff = effMax(), red = state.hintUsed;
     ['f-value', 'b-value'].forEach(function (id) {
@@ -948,6 +1035,7 @@ window.extResetTimer = resetTimerDisplay;
     var rub = $('grade-rubric');
     rub.className = 'grade-rubric' + (max === 1 ? ' two' : '');
     rub.innerHTML = out;
+    show(rub, true);
     var caps = [];
     if (state.hintUsed) caps.push(max === 1 ? 'Подсказка эпохи: за точный ответ остаётся 0,5 балла.' : 'Подсказка эпохи: каждый уровень оценки снижен на 1 балл.');
     if (state.bluff) caps.push('Блеф: полный ответ удваивает баллы, 0 — отдаёт стоимость карты сопернику.');
