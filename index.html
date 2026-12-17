@@ -2036,11 +2036,7 @@
 
   var baseUrl = window.location.href.split('?')[0];
   var qrApiBase = 'https://qrserver.com';
-  var qrPrint = document.getElementById('imp-qr-print');
-  if (qrPrint) {
-    var urlForPrint = baseUrl.startsWith('http') ? baseUrl : 'https://github.com';
-    qrPrint.src = qrApiBase + encodeURIComponent(urlForPrint);
-  }
+  var qrPrint = document.getElementById('imp-qr-print')
 
   window.openImpModal = function(id) {
     if (id === 'imp-ach-modal') renderAchievements();
@@ -2595,9 +2591,7 @@
   var baseUrl = window.location.href.split('?')[0];
   var targetUrl = baseUrl.startsWith('http') ? baseUrl : 'https://github.com';
   var boxQr = document.getElementById('box-qr-img');
-  if (boxQr) {
-    boxQr.src = 'https://qrserver.com' + encodeURIComponent(targetUrl);
-  }
+  
 
   window.printDeckBox = function() {
     if (typeof window.unlockAchievement === 'function') window.unlockAchievement('printer');
