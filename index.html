@@ -3,534 +3,648 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Русь — Империя: карточная дуэль и историческая энциклопедия 862–1917 гг. Онлайн-игра и компаньон для живой бумажной колоды, критерии оценивания, тайные грамоты, блеф, аукцион знаний, дворцовый переворот и статьи с иллюстрациями.">
+<meta name="description" content="Русь — Империя: карточная дуэль по истории России 862–1917 гг. 32 карты, целочисленные баллы, тайные грамоты, блеф, дворцовый переворот, энциклопедия эпох и настольная версия для печати.">
 <meta name="theme-color" content="#13151a">
-<title>Русь — Империя: карточная дуэль и энциклопедия • 862–1917</title>
+<title>Русь — Империя: карточная дуэль • 862–1917</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style id="patch-styles">
+/* ==========================================================================
+   Точечные дополнения к style.css: колонка «Создатели и контакты» в подвале
+   и печатная сетка колоды (32 карты, 8 на лист А4, сетка 4×2).
+   ========================================================================== */
+
+/* --- Подвал: сетка колонок и список авторов --- */
+.footer-grid{
+  display:grid;grid-template-columns:1.05fr .95fr 1.15fr;gap:34px;
+  width:100%;text-align:left;align-items:start;
+}
+.footer-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.footer-col-title{
+  display:flex;align-items:center;gap:9px;
+  font:800 .58rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim);
+  padding-bottom:10px;border-bottom:1px solid var(--line-soft);
+}
+.footer-col-title svg{width:15px;height:15px;color:var(--gold);flex:none}
+.footer-col .footer-brand{align-items:flex-start}
+.footer-col .footer-clock{align-self:flex-start}
+.footer-col .footer-archives{flex-direction:column;align-items:stretch;gap:8px}
+.footer-col .footer-archives a{justify-content:space-between}
+
+.creators-list{display:flex;flex-direction:column;gap:10px;list-style:none}
+.creator-row{
+  display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;
+  padding:11px 13px;border-radius:10px;
+  background:linear-gradient(160deg,rgba(30,33,41,.9),rgba(23,26,33,.9));
+  border:1px solid rgba(201,168,106,.22);transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.creator-row:hover{border-color:rgba(201,168,106,.5);box-shadow:0 8px 20px rgba(0,0,0,.3);transform:translateY(-2px)}
+.creator-role{
+  grid-column:1 / -1;
+  font:800 .52rem/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);
+}
+.creator-name{font:600 .84rem/1.3 var(--serif);color:#f0e9d8;min-width:0}
+.creator-name em{font-style:italic;color:var(--muted);font-size:.9em}
+.creator-links{display:flex;gap:6px;flex:none}
+.creator-links a{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:14px;
+  border:1px solid rgba(201,168,106,.32);background:rgba(201,168,106,.06);
+  font:700 .54rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);
+  transition:.22s;
+}
+.creator-links a svg{width:11px;height:11px;color:var(--gold-dim)}
+.creator-links a:hover{color:var(--gold-light);border-color:var(--gold);background:rgba(201,168,106,.16)}
+.footer-hint{font:400 .64rem/1.6 var(--sans);color:var(--muted)}
+.footer-mail{display:inline-flex;align-items:center;gap:8px;font:600 .74rem/1 var(--sans);color:var(--gold-light)}
+.footer-mail svg{width:15px;height:15px}
+
+@media (max-width:1080px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-col-people{grid-column:1 / -1}
+}
+@media (max-width:768px){
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .footer-col{align-items:stretch}
+  .creator-row{grid-template-columns:1fr}
+  .creator-links{margin-top:2px}
+}
+
+/* --- Превью листа колоды в разделе печати --- */
+.preview-deck{gap:6px}
+.preview-deck-grid{
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);
+  gap:4px;flex:1;min-height:210px;
+}
+.preview-deck-cell{
+  border:1px dashed rgba(138,109,63,.65);border-radius:3px;background:rgba(255,252,244,.6);
+  padding:5px;display:flex;flex-direction:column;gap:3px;overflow:hidden;
+}
+.preview-deck-cell b{font:800 .42rem/1 var(--sans);letter-spacing:.1em;color:#8a6d3f}
+.preview-deck-cell i{display:block;height:3px;border-radius:2px;background:rgba(90,70,40,.3)}
+.preview-deck-cell i.w70{width:70%}
+.preview-deck-cell i.w50{width:50%}
+
+/* --- Печатная сетка колоды --- */
+#deck-print-area{display:none}
+@media print{
+  body.print-deck #deck-print-area{display:block!important}
+  #deck-print-area{color:#241d15;font-family:var(--sans)}
+
+  .deck-sheet{
+    width:190mm;height:275mm;margin:0 auto;
+    display:flex;flex-direction:column;
+    page-break-after:always;break-after:page;
+  }
+  .deck-sheet:last-child{page-break-after:auto;break-after:auto}
+  .ds-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:6mm;
+    height:9mm;border-bottom:.5mm solid #8a6d3f;margin-bottom:2.5mm;
+  }
+  .ds-head b{font:700 12pt/1 var(--serif);color:#241d15}
+  .ds-head span{font:600 6.5pt/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a6d3f;text-align:right}
+  .ds-grid{
+    flex:1;display:grid;
+    grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);
+    gap:0;border:.3mm solid #8a6d3f;
+  }
+  .ds-card{
+    position:relative;padding:4.5mm 5mm;display:flex;flex-direction:column;gap:1.6mm;
+    border-right:.25mm dashed #a08145;border-bottom:.25mm dashed #a08145;overflow:hidden;
+  }
+  .ds-grid .ds-card:nth-child(2n){border-right:none}
+  .ds-grid .ds-card:nth-child(n+7){border-bottom:none}
+  .ds-card::before,.ds-card::after{
+    content:"";position:absolute;width:3mm;height:3mm;pointer-events:none;
+  }
+  .ds-card::before{left:1.5mm;top:1.5mm;border-left:.25mm solid #8a6d3f;border-top:.25mm solid #8a6d3f}
+  .ds-card::after{right:1.5mm;bottom:1.5mm;border-right:.25mm solid #8a6d3f;border-bottom:.25mm solid #8a6d3f}
+  .ds-meta{display:flex;justify-content:space-between;align-items:center;gap:3mm}
+  .ds-num{font:800 7.5pt/1 var(--sans);letter-spacing:.14em;color:#7a1f24}
+  .ds-cat{font:700 6pt/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8a6d3f}
+  .ds-price{
+    font:800 6pt/1 var(--sans);padding:1mm 2mm;border:.25mm solid #8a6d3f;border-radius:1.4mm;color:#241d15;
+  }
+  .ds-question{font:600 9.5pt/1.3 var(--serif);color:#241d15;flex:1}
+  .ds-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:.25mm solid #c9a86a;padding-top:1.4mm;
+    font:600 5.5pt/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8a6d3f;
+  }
+  .ds-note{margin-top:2.5mm;font:italic 500 7pt/1.4 var(--serif);color:#8a6d3f;text-align:center}
+
+  .key-sheet{width:190mm;margin:0 auto;page-break-before:always;break-before:page}
+  .key-head{text-align:center;border-bottom:.5mm solid #8a6d3f;padding-bottom:2mm;margin-bottom:3mm}
+  .key-head b{display:block;font:700 14pt/1.15 var(--serif);color:#241d15}
+  .key-head span{font:600 6.5pt/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8a6d3f}
+  .key-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 5mm}
+  .key-row{display:grid;grid-template-columns:9mm 1fr;gap:2mm;padding:1.1mm 0;border-bottom:.2mm dotted #c9a86a}
+  .key-row b{font:700 8pt/1.25 var(--serif);color:#7a1f24}
+  .key-row span{font:400 7pt/1.3 var(--sans);color:#241d15}
+  .key-row i{display:block;font:600 5.5pt/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8a6d3f;font-style:normal;margin-top:.4mm}
+}
+</style>
 </head>
 <body>
 
-<!-- ================= SVG-БИБЛИОТЕКА ================= -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- ================= SVG-СПРАЙТ ================= -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="grad-gold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ecd7a5"/><stop offset=".5" stop-color="#c9a86a"/><stop offset="1" stop-color="#8a6d3f"/>
     </linearGradient>
-    <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9db9d9"/><stop offset=".55" stop-color="#4a6584"/><stop offset="1" stop-color="#20304a"/>
-    </linearGradient>
-    <linearGradient id="gBordo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d98a90"/><stop offset=".55" stop-color="#8e2f32"/><stop offset="1" stop-color="#3a1113"/>
-    </linearGradient>
-    <linearGradient id="gPatina" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a8dcc9"/><stop offset=".55" stop-color="#4d8272"/><stop offset="1" stop-color="#1a332d"/>
-    </linearGradient>
   </defs>
-  <symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 3l17 6v13c0 10.5-7 17.8-17 23C14 39.8 7 32.5 7 22V9z" fill="url(#gGold)" stroke="#8a6d3f" stroke-width="1.4"/><path d="M15 26l-1.8-8 5.3 3.4L24 14l5.5 7.4 5.3-3.4-1.8 8z" fill="#1a140c"/><rect x="15" y="27.6" width="18" height="2.6" rx="1" fill="#1a140c"/></symbol>
+
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <path d="M24 3l17 6v13c0 10.5-7 17.8-17 23C14 39.8 7 32.5 7 22V9z" fill="url(#grad-gold)" stroke="#8a6d3f" stroke-width="1.4"/>
+    <path d="M15 26l-1.8-8 5.3 3.4L24 14l5.5 7.4 5.3-3.4-1.8 8z" fill="#1a140c"/>
+    <rect x="15" y="27.6" width="18" height="2.6" rx="1" fill="#1a140c"/>
+  </symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4.5 16.5L3 8l5 3.4L12 5l4 6.4L21 8l-1.5 8.5z" fill="currentColor"/><rect x="4.5" y="18" width="15" height="2.4" rx="1" fill="currentColor"/><circle cx="12" cy="4" r="1.2" fill="currentColor"/><circle cx="2.6" cy="7" r="1.1" fill="currentColor"/><circle cx="21.4" cy="7" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M16 9.5c1.4 1.4 1.4 3.6 0 5M18.6 7c2.8 2.8 2.8 7.2 0 10"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12M6 21.5h12M8 2.5v3.2c0 2.6 4 3.6 4 6.3s-4 3.7-4 6.3v3.2M16 2.5v3.2c0 2.6-4 3.6-4 6.3s4 3.7 4 6.3v3.2"/><path d="M9.8 18.5h4.4"/></symbol>
   <symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8"/><path d="M8 3a2 2 0 0 0-2 2v14a2 2 0 0 1-4 0v-2h4"/><path d="M11 8h5M11 12h5M11 16h3"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 10.5L5 3h5l2 4.5L14 3h5l-3.2 7.5"/><circle cx="12" cy="15" r="5.5"/><path d="M12 12.6l.85 1.7 1.9.3-1.4 1.35.35 1.9L12 16.9l-1.7.95.35-1.9-1.4-1.35 1.9-.3z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-swords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l10.5 10.5M4 4h3.2M4 4v3.2"/><path d="M20 4L9.5 14.5M20 4h-3.2M20 4v3.2"/><path d="M13 17l4-4M11 17l-4-4"/><path d="M15.5 15.5l3 3M8.5 15.5l-3 3"/><path d="M17 20l3-3M7 20l-3-3"/></symbol>
-  <symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12M6 21.5h12M8 2.5v3.2c0 2.6 4 3.6 4 6.3s-4 3.7-4 6.3v3.2M16 2.5v3.2c0 2.6-4 3.6-4 6.3s4 3.7 4 6.3v3.2"/><path d="M9.8 18.5h4.4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.3 21h3.4M12 3a6 6 0 0 1 3.6 10.8c-.7.55-1.1 1.3-1.1 2.2h-5c0-.9-.4-1.65-1.1-2.2A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="i-masks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h8v6.5c0 2.6-1.8 4.5-4 4.5s-4-1.9-4-4.5z"/><path d="M13 8h8v6.5c0 2.6-1.8 4.5-4 4.5s-4-1.9-4-4.5z"/><path d="M5.4 9h1.2M8.4 9h1.2M15.4 11.5h1.2M18.4 11.5h1.2"/><path d="M5.6 13c.9.8 2 .8 2.9 0M15.6 15.6c.9-.8 2-.8 2.9 0"/></symbol>
+  <symbol id="i-coup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5L2.8 7l4.4 3L11 4.5l3.8 5.5 4.4-3-1.2 6.5z" fill="currentColor" stroke="none"/><rect x="4" y="15" width="14" height="2.2" rx="1" fill="currentColor" stroke="none"/><path d="M20.5 3.5l-3.2 5h3l-3.4 5.5"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2"/><circle cx="8.4" cy="8.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1.25" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="6"/><path d="M12 6.2l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none"/><path d="M8.5 15l-1.5 6 5-2.4 5 2.4-1.5-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-6M10 20V8M15 20v-9M20 20V5"/><path d="M3 20h18"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.9 4M4 12a8 8 0 0 1 14.9-4"/><path d="M5 20v-4h4M19 4v4h-4"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5v4.6h-4.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.2 4 7.8 3.5 4 3.5v15c3.8 0 6.2.5 8 2 1.8-1.5 4.2-2 8-2v-15c-3.8 0-6.2.5-8 2z"/><path d="M12 5.5v15"/></symbol>
   <symbol id="i-books" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h6a2 2 0 0 1 2 2V20a2.4 2.4 0 0 0-2-1.2H3z"/><path d="M21 5.5h-6a2 2 0 0 0-2 2V20a2.4 2.4 0 0 1 2-1.2h6z"/><path d="M12 7.5v12.5"/></symbol>
   <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="1.5"/><path d="M7 13.5h10v7H7z"/><circle cx="17.6" cy="10.8" r=".9" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M16 9.5c1.4 1.4 1.4 3.6 0 5M18.6 7c2.8 2.8 2.8 7.2 0 10"/></symbol>
-  <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></symbol>
-  <symbol id="i-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.9 4M4 12a8 8 0 0 1 14.9-4"/><path d="M5 20v-4h4M19 4v4h-4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></symbol>
-  <symbol id="i-restart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5v4.6h-4.6"/></symbol>
-  <symbol id="i-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.3 21h3.4M12 3a6 6 0 0 1 3.6 10.8c-.7.55-1.1 1.3-1.1 2.2h-5c0-.9-.4-1.65-1.1-2.2A6 6 0 0 1 12 3z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.8"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-6M10 20V8M15 20v-9M20 20V5"/><path d="M3 20h18"/></symbol>
-  <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2"/><circle cx="8.4" cy="8.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1.25" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20s1.5-6 6-10.5S19 3 19 3s.5 6-3.5 10.5S6 19 4 20z"/><path d="M4 20l5.5-5.5"/><path d="M9 15h4"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-masks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h8v6.5c0 2.6-1.8 4.5-4 4.5s-4-1.9-4-4.5z"/><path d="M13 8h8v6.5c0 2.6-1.8 4.5-4 4.5s-4-1.9-4-4.5z"/><path d="M5.4 9h1.2M8.4 9h1.2M15.4 11.5h1.2M18.4 11.5h1.2"/><path d="M5.6 13c.9.8 2 .8 2.9 0M15.6 15.6c.9-.8 2-.8 2.9 0"/></symbol>
-  <symbol id="i-coup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5L2.8 7l4.4 3L11 4.5l3.8 5.5 4.4-3-1.2 6.5z" fill="currentColor" stroke="none"/><rect x="4" y="15" width="14" height="2.2" rx="1" fill="currentColor" stroke="none"/><path d="M20.5 3.5l-3.2 5h3l-3.4 5.5"/></symbol>
-  <symbol id="i-seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="6"/><path d="M12 6.2l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="currentColor" stroke="none"/><path d="M8.5 15l-1.5 6 5-2.4 5 2.4-1.5-6"/></symbol>
-  <symbol id="i-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h9"/><path d="M6.5 16.5l6-6"/><rect x="11" y="4.5" width="7.5" height="4.5" rx="1" transform="rotate(45 14.75 6.75)"/><path d="M14.5 10.5l4 4"/></symbol>
-  <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="1.6"/><path d="M8 3.5h9a1.6 1.6 0 0 1 1.6 1.6v11.4"/><path d="M6 10h4M6 13h4"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V5.4a1.4 1.4 0 0 1 2.8 0V11"/><path d="M10.8 10.6V4.4a1.4 1.4 0 0 1 2.8 0v6.2"/><path d="M13.6 10.8V6.4a1.4 1.4 0 0 1 2.8 0v7.4"/><path d="M16.4 11.4a1.4 1.4 0 0 1 2.8 0v3.4c0 3.4-2.6 6.2-6 6.2h-1.4c-2.2 0-3.6-1-4.6-2.8L5 14.6a1.4 1.4 0 0 1 2.3-1.6L8 14"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20.5h7M12 16.5v4"/><path d="M6.5 8.5h5M6.5 11.5h8"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18.2" r="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-frame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.6"/><path d="M3 16l4.5-4.5 3.5 3.5 3-3L21 17"/><circle cx="8.5" cy="8.5" r="1.6"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.2 1.2"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.2-1.2"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20s1.5-6 6-10.5S19 3 19 3s.5 6-3.5 10.5S6 19 4 20z"/><path d="M4 20l5.5-5.5"/><path d="M9 15h4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 5.5C6 7 4 9.8 4 13.2c0 3 1.8 5.3 4.4 5.3 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8.1-1 .2.4-1.7 1.7-3.2 3.4-4.2zm9 0C15 7 13 9.8 13 13.2c0 3 1.8 5.3 4.4 5.3 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8.1-1 .2.4-1.7 1.7-3.2 3.4-4.2z" fill="currentColor"/></symbol>
-  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.4 2"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H10"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7l8.4 6 8.4-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.6"/><path d="M18 14.8c2 .8 3.4 2.6 3.4 5.2"/></symbol>
   <symbol id="i-temple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5.5L21 9"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 20.5h18"/></symbol>
-  <symbol id="o-crest" viewBox="0 0 88 98" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M44 3l37 12v29c0 23-15.5 39-37 51C22.5 83 7 67 7 44V15z"/><path d="M44 10l30 9.8V44c0 19-12.6 32.6-30 42.6C26.6 76.6 14 63 14 44V19.8z" opacity=".55"/><path d="M44 3v7M7 15l7 4.8M81 15l-7 4.8" stroke-linecap="round" opacity=".7"/></symbol>
-  <symbol id="o-fleuron" viewBox="0 0 220 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M14 10h78M128 10h78"/><path d="M110 3l6.5 7-6.5 7-6.5-7z" fill="currentColor" stroke="none"/><path d="M97 10c3-4.5 6-4.5 8 0c-2 4.5-5 4.5-8 0zM123 10c-3-4.5-6-4.5-8 0c2 4.5 5 4.5 8 0z"/><circle cx="14" cy="10" r="1.8" fill="currentColor" stroke="none"/><circle cx="206" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="M52 7.5l2.5 2.5-2.5 2.5-2.5-2.5zM168 7.5l2.5 2.5-2.5 2.5-2.5-2.5z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="o-corner" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 42V14Q4 4 14 4h28"/><path d="M11 42V19Q11 11 19 11h23"/><circle cx="17.5" cy="17.5" r="2" fill="currentColor" stroke="none"/><path d="M4 42h7M42 4v7" opacity=".6"/></symbol>
-  <symbol id="o-star" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="30" y="30" width="36" height="36" transform="rotate(45 48 48)"/><rect x="36.5" y="36.5" width="23" height="23" transform="rotate(45 48 48)"/><circle cx="48" cy="48" r="5.5" fill="currentColor" stroke="none"/><path d="M48 8v12M48 76v12M8 48h12M76 48h12" stroke-linecap="round"/><path d="M48 4l3 4-3 4-3-4zM48 84l3 4-3 4-3-4zM4 48l4-3 4 3-4 3zM84 48l4-3 4 3-4 3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h9"/><path d="M6.5 16.5l6-6"/><rect x="11" y="4.5" width="7.5" height="4.5" rx="1" transform="rotate(45 14.75 6.75)"/><path d="M14.5 10.5l4 4"/></symbol>
+
+  <symbol id="o-fleuron" viewBox="0 0 220 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+    <path d="M14 10h78M128 10h78"/>
+    <path d="M110 3l6.5 7-6.5 7-6.5-7z" fill="currentColor" stroke="none"/>
+    <path d="M97 10c3-4.5 6-4.5 8 0c-2 4.5-5 4.5-8 0zM123 10c-3-4.5-6-4.5-8 0c2 4.5 5 4.5 8 0z"/>
+    <circle cx="14" cy="10" r="1.8" fill="currentColor" stroke="none"/><circle cx="206" cy="10" r="1.8" fill="currentColor" stroke="none"/>
+    <path d="M52 7.5l2.5 2.5-2.5 2.5-2.5-2.5zM168 7.5l2.5 2.5-2.5 2.5-2.5-2.5z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="o-corner" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <path d="M4 42V14Q4 4 14 4h28"/><path d="M11 42V19Q11 11 19 11h23"/>
+    <circle cx="17.5" cy="17.5" r="2" fill="currentColor" stroke="none"/><path d="M4 42h7M42 4v7" opacity=".6"/>
+  </symbol>
+  <symbol id="o-crest" viewBox="0 0 88 98" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M44 3l37 12v29c0 23-15.5 39-37 51C22.5 83 7 67 7 44V15z"/>
+    <path d="M44 10l30 9.8V44c0 19-12.6 32.6-30 42.6C26.6 76.6 14 63 14 44V19.8z" opacity=".55"/>
+    <path d="M44 3v7M7 15l7 4.8M81 15l-7 4.8" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="o-star" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="30" y="30" width="36" height="36" transform="rotate(45 48 48)"/>
+    <rect x="36.5" y="36.5" width="23" height="23" transform="rotate(45 48 48)"/>
+    <circle cx="48" cy="48" r="5.5" fill="currentColor" stroke="none"/>
+    <path d="M48 8v12M48 76v12M8 48h12M76 48h12" stroke-linecap="round"/>
+    <path d="M48 4l3 4-3 4-3-4zM48 84l3 4-3 4-3-4zM4 48l4-3 4 3-4 3zM84 48l4-3 4 3-4 3z" fill="currentColor" stroke="none"/>
+  </symbol>
 </svg>
 
-<canvas id="dust" aria-hidden="true"></canvas>
-<div class="glow-layer" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<canvas id="dust-canvas" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
 
-<div id="app">
-
-<!-- ================= ШАПКА ================= -->
-<header id="site-header">
-  <div class="container">
+<!-- ================= ВЕРХНЯЯ ШАПКА ================= -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
     <a class="brand" href="#top" aria-label="Русь — Империя, на главную">
-      <svg aria-hidden="true"><use href="#i-logo"/></svg>
-      <span class="brand-txt"><b>Русь — Империя</b><span>дуэль и энциклопедия</span></span>
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="brand-text">
+        <b>Русь — Империя</b>
+        <span>карточная дуэль • 862–1917</span>
+      </span>
     </a>
-    <nav class="main-nav" aria-label="Разделы сайта">
-      <a class="nav-link" href="#duel">Дуэль</a>
-      <a class="nav-link" href="#rules">Кодекс</a>
-      <a class="nav-link" href="#encyclopedia">Энциклопедия</a>
-      <a class="nav-link" href="#epochs">Эпохи</a>
-      <a class="nav-link" href="#chronicle">Лента</a>
-      <a class="nav-link" href="#catalog">Каталог</a>
-      <a class="nav-link" href="#print">Печать</a>
+
+    <nav class="top-nav" aria-label="Разделы сайта">
+      <a class="top-nav-link" href="#duel">Стол</a>
+      <a class="top-nav-link" href="#rules">Правила</a>
+      <a class="top-nav-link" href="#encyclopedia">Энциклопедия</a>
+      <a class="top-nav-link" href="#timeline">Лента</a>
+      <a class="top-nav-link" href="#catalog">Каталог</a>
+      <a class="top-nav-link" href="#print">Печать</a>
     </nav>
-    <div class="head-actions">
-      <button id="sound-toggle" type="button" aria-pressed="true" title="Переключить звуковые эффекты">
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" title="Звуковые эффекты">
         <svg aria-hidden="true"><use id="sound-icon" href="#i-sound-on"/></svg>
-        <span id="sound-label">Звук: ВКЛ</span>
+        <span class="icon-btn-label" id="sound-label">Звук: ВКЛ</span>
       </button>
-      <a class="btn btn-primary btn-sm head-play" href="#duel"><svg aria-hidden="true"><use href="#i-play"/></svg>Играть</a>
+      <button class="top-btn" id="btn-era-battle" type="button">
+        <span class="top-btn-emoji" aria-hidden="true">⏳</span><span>Битва эпох</span>
+      </button>
+      <button class="top-btn top-btn-accent" id="btn-multiplayer" type="button">
+        <span class="top-btn-emoji" aria-hidden="true">🌐</span><span>Сетевая дуэль</span>
+      </button>
+      <button class="icon-btn menu-toggle" id="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню разделов">
+        <svg aria-hidden="true"><use id="menu-icon" href="#i-menu"/></svg>
+      </button>
     </div>
   </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+    <a class="mobile-nav-link" href="#duel"><svg aria-hidden="true"><use href="#i-crown"/></svg>Стол</a>
+    <a class="mobile-nav-link" href="#rules"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Правила</a>
+    <a class="mobile-nav-link" href="#encyclopedia"><svg aria-hidden="true"><use href="#i-books"/></svg>Энциклопедия</a>
+    <a class="mobile-nav-link" href="#timeline"><svg aria-hidden="true"><use href="#i-hourglass"/></svg>Лента</a>
+    <a class="mobile-nav-link" href="#catalog"><svg aria-hidden="true"><use href="#i-grid"/></svg>Каталог</a>
+    <a class="mobile-nav-link" href="#print"><svg aria-hidden="true"><use href="#i-printer"/></svg>Печать</a>
+  </nav>
 </header>
 
 <main>
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="badge reveal" style="--d:.05s"><i></i>Историческая игра-викторина и энциклопедия • 862–1917 гг.</span>
-        <h1 class="reveal" style="--d:.15s">Русь — Империя:<span class="h1-gold">карточная дуэль</span></h1>
-        <p class="hero-lead reveal" style="--d:.3s">
-          Одиннадцать веков истории — на тридцати двух пергаментных картах и в большой
-          <em>исторической энциклопедии с картинами</em>. Играйте на экране или превратите телефон
-          в <em>компаньона для живой бумажной колоды</em>: критерии оценивания,
-          тайные грамоты, крик <em>«Не верю!»</em>, аукцион знаний и <em>дворцовый переворот</em> в шаге от победы.
-        </p>
-        <div class="hero-modes reveal" style="--d:.38s">
-          <span class="hero-mode"><svg aria-hidden="true"><use href="#i-monitor"/></svg>Онлайн-игра без карт</span>
-          <span class="hero-mode live"><svg aria-hidden="true"><use href="#i-hand"/></svg>Компаньон для живых карт</span>
-          <span class="hero-mode enc"><svg aria-hidden="true"><use href="#i-books"/></svg>Энциклопедия с иллюстрациями</span>
-        </div>
-        <div class="hero-cta reveal" style="--d:.45s">
-          <a class="btn btn-primary btn-lg" href="#duel"><svg aria-hidden="true"><use href="#i-play"/></svg>Начать дуэль</a>
-          <a class="btn btn-ghost" href="#encyclopedia"><svg aria-hidden="true"><use href="#i-books"/></svg>Энциклопедия</a>
-          <a class="btn btn-ghost" href="#rules"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Кодекс дуэли</a>
-          <a class="btn btn-ghost" href="#print"><svg aria-hidden="true"><use href="#i-printer"/></svg>Версия для печати</a>
-        </div>
-        <div class="hero-stats reveal" style="--d:.6s">
-          <div class="hstat"><b>32</b><span>карты в колоде</span></div>
-          <div class="hstat"><b>2</b><span>режима игры</span></div>
-          <div class="hstat"><b>4</b><span>эпохи экспозиции</span></div>
-          <div class="hstat"><b>1055</b><span>лет истории</span></div>
-        </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-frames">
+        <span class="hero-frame"><i class="dot"></i>862 — призвание варягов</span>
+        <span class="hero-frame-sep" aria-hidden="true">—</span>
+        <span class="hero-frame">1917 — финал империи<i class="dot"></i></span>
       </div>
-      <div class="hero-art reveal" style="--d:.35s">
-        <div class="fan" aria-hidden="true">
-          <div class="fan-halo"></div>
-          <div class="fan-card fc1 cat-dates">
-            <span class="fb-top">Русь — Империя</span>
-            <svg class="fb-orn"><use href="#o-star"/></svg>
-            <span class="fb-num">I</span>
-            <span class="fb-name">Даты</span>
-            <span class="fb-val">1 балл</span>
-          </div>
-          <div class="fan-card fc2 cat-persons">
-            <span class="fb-top">Русь — Империя</span>
-            <svg class="fb-orn"><use href="#o-star"/></svg>
-            <span class="fb-num">II</span>
-            <span class="fb-name">Личности</span>
-            <span class="fb-val">1 балл</span>
-          </div>
-          <div class="fan-card fc3 cat-terms">
-            <span class="fb-top">Русь — Империя</span>
-            <svg class="fb-orn"><use href="#o-star"/></svg>
-            <span class="fb-num">III</span>
-            <span class="fb-name">Термины</span>
-            <span class="fb-val">2 балла</span>
-          </div>
-          <div class="fan-card fc4 cat-causes">
-            <span class="fb-top">Русь — Империя</span>
-            <svg class="fb-orn"><use href="#o-star"/></svg>
-            <span class="fb-num">IV</span>
-            <span class="fb-name">Причины и последствия</span>
-            <span class="fb-val">3 балла</span>
-          </div>
-          <div class="fan-caption">Четыре стопки первого издания • 862–1917</div>
+
+      <h1 class="hero-title">Русь — Империя:<span class="hero-title-gold">карточная дуэль</span></h1>
+
+      <p class="hero-lead">
+        Одиннадцать веков истории на тридцати двух пергаментных картах. Играйте прямо в браузере
+        или включите режим компаньона для бумажной колоды: понятные целые баллы, тайные грамоты,
+        крик <em>«Не верю!»</em> и <em>дворцовый переворот</em> в шаге от победы.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#duel"><svg aria-hidden="true"><use href="#i-play"/></svg>Начать дуэль</a>
+        <a class="btn btn-ghost" href="#rules"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Кодекс дуэли</a>
+        <a class="btn btn-ghost" href="#print"><svg aria-hidden="true"><use href="#i-printer"/></svg>Настольная версия</a>
+      </div>
+
+      <div class="fact-box" id="fact-box">
+        <div class="fact-box-head">
+          <span class="fact-box-title"><svg aria-hidden="true"><use href="#i-quill"/></svg>Исторический факт из колоды</span>
+          <button class="fact-refresh" id="btn-fact-refresh" type="button" title="Другой факт">
+            <svg aria-hidden="true"><use href="#i-restart"/></svg><span>Обновить</span>
+          </button>
         </div>
+        <p class="fact-text" id="fact-text">Загрузка факта…</p>
+        <span class="fact-source" id="fact-source"></span>
       </div>
     </div>
-    <div class="timeline reveal" style="--d:.7s" aria-label="Ключевые даты эпохи">
-      <div class="tl-item"><b>862</b><span>Призвание варягов</span></div>
-      <div class="tl-item"><b>988</b><span>Крещение Руси</span></div>
-      <div class="tl-item"><b>1147</b><span>Первое упоминание Москвы</span></div>
-      <div class="tl-item"><b>1242</b><span>Ледовое побоище</span></div>
-      <div class="tl-item"><b>1380</b><span>Куликовская битва</span></div>
-      <div class="tl-item"><b>1480</b><span>Стояние на Угре</span></div>
-      <div class="tl-item"><b>1547</b><span>Царский титул</span></div>
-      <div class="tl-item"><b>1613</b><span>Романовы</span></div>
-      <div class="tl-item"><b>1721</b><span>Империя</span></div>
-      <div class="tl-item"><b>1861</b><span>Отмена крепостного права</span></div>
-      <div class="tl-item"><b>1917</b><span>Финал эпохи</span></div>
+
+    <div class="hero-cards" aria-label="Категории колоды и их цена">
+      <article class="cat-card cat-dates">
+        <span class="cat-card-top">Русь — Империя</span>
+        <svg class="cat-card-orn" aria-hidden="true"><use href="#o-star"/></svg>
+        <span class="cat-card-num">I</span>
+        <h2 class="cat-card-name">Даты</h2>
+        <span class="cat-card-price">1 балл</span>
+        <span class="cat-card-range">карты №1–8</span>
+      </article>
+      <article class="cat-card cat-persons">
+        <span class="cat-card-top">Русь — Империя</span>
+        <svg class="cat-card-orn" aria-hidden="true"><use href="#o-star"/></svg>
+        <span class="cat-card-num">II</span>
+        <h2 class="cat-card-name">Личности</h2>
+        <span class="cat-card-price">1 балл</span>
+        <span class="cat-card-range">карты №9–16</span>
+      </article>
+      <article class="cat-card cat-terms">
+        <span class="cat-card-top">Русь — Империя</span>
+        <svg class="cat-card-orn" aria-hidden="true"><use href="#o-star"/></svg>
+        <span class="cat-card-num">III</span>
+        <h2 class="cat-card-name">Термины</h2>
+        <span class="cat-card-price">2 балла</span>
+        <span class="cat-card-range">карты №17–24</span>
+      </article>
+      <article class="cat-card cat-causes">
+        <span class="cat-card-top">Русь — Империя</span>
+        <svg class="cat-card-orn" aria-hidden="true"><use href="#o-star"/></svg>
+        <span class="cat-card-num">IV</span>
+        <h2 class="cat-card-name">Причины и последствия</h2>
+        <span class="cat-card-price">3 балла</span>
+        <span class="cat-card-range">карты №25–32</span>
+      </article>
     </div>
   </div>
-<div id="daily-fact-box" style="max-width:680px;margin:28px auto 0;padding:16px 22px;background:rgba(30,33,41,0.85);border:1px solid rgba(201,168,106,0.45);border-radius:12px;text-align:left;box-shadow:0 10px 25px rgba(0,0,0,0.35);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#c9a86a;">✦ Исторический факт из колоды</span>
-    <button type="button" onclick="nextDailyFact()" style="background:none;border:1px solid rgba(201,168,106,0.4);color:#c9a86a;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;">Другой факт ↻</button>
-  </div>
-  <div id="daily-fact-text" style="font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.4;color:#f0ede6;"></div>
-</div>
-<script>
-(function(){
-  var facts = [
-    "В 862 году, согласно «Повести временных лет», произошло призвание варягов и начало княжения Рюрика — традиционная дата начала русской государственности.",
-    "Крещение Руси в 988 году при князе Владимире Святославиче не только объединило племена, но и поставило Русь в один ряд с ведущими державами Европы.",
-    "В 960-е годы князь Святослав Игоревич разгромил Хазарский каганат, открыв Руси контроль над важнейшими восточными торговыми путями.",
-    "«Русская Правда», начавшая формироваться при Ярославе Мудром, стала первым письменным сводом законов Древней Руси и заменила кровную месть денежными штрафами.",
-    "Победа Александра Невского в Ледовом побоище 1242 года на Чудском озере остановила продвижение немецких рыцарей на северо-западные земли Руси.",
-    "Куликовская битва 1380 года не свергла ордынское иго сразу, но стала решающим психологическим переломом и закрепила за Москвой роль центра объединения.",
-    "В 1480 году «стояние на Угре» при Иване III окончательно положило конец ордынскому владычеству над Русью.",
-    "Венчание Ивана IV на царство в 1547 году сделало его первым русским царём и уравняло титул московского государя с императорским.",
-    "Введение «заповедных лет» в конце XVI века временно запретило крестьянский переход в Юрьев день и стало решающим шагом к закрепощению крестьян.",
-    "В 1612 году второе народное ополчение во главе с Кузьмой Мининым и Дмитрием Пожарским освободило Москву, доказав, что общество способно спасти государство.",
-    "В 1721 году после победы в Северной войне и Ништадтского мира Пётр I принял титул императора, а Россия была провозглашена империей.",
-    "Манифест Александра II от 19 февраля 1861 года отменил крепостное право и дал крестьянам личную свободу, но сохранил общину и выкупные платежи."
-  ];
-  var idx = Math.floor(Math.random() * facts.length);
-  window.nextDailyFact = function() {
-    idx = (idx + 1) % facts.length;
-    var el = document.getElementById('daily-fact-text');
-    if (el) el.textContent = facts[idx];
-  };
-  var el = document.getElementById('daily-fact-text');
-  if (el) el.textContent = facts[idx];
-})();
-</script>
 </section>
 
 <!-- ================= ИГРОВОЙ СТОЛ ================= -->
 <section class="section" id="duel">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал I • Игровая</span>
-      <h2>Интерактивный игровой стол</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Выберите режим: виртуальная колода на экране или компаньон для бумажных карт. В обоих режимах работают критерии оценивания, тайные грамоты, блеф, аукцион, переворот, перехват, серия и живая летопись партии.</p>
-      <div class="sec-extra">
-        <a class="btn btn-ghost" href="#catalog"><svg aria-hidden="true"><use href="#i-grid"/></svg>Каталог всех 32 карт</a>
-        <a class="btn btn-ghost" href="#rules"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Кодекс дуэли</a>
-        <a class="btn btn-ghost" href="#encyclopedia"><svg aria-hidden="true"><use href="#i-books"/></svg>Читать энциклопедию</a>
-      </div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-over">Зал I • Игровая</span>
+      <h2 class="section-title">Игровой стол</h2>
+      <svg class="section-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+      <p class="section-lead">Выберите режим: виртуальная колода на экране или компаньон для бумажных карт. Все баллы — целые числа: 1 за точный факт, до 2 за термин, до 3 за причины и последствия.</p>
     </div>
 
-    <div class="frame game-panel reveal" style="--d:.1s">
-      <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
+    <div class="panel table-panel">
+      <svg class="panel-corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
 
-      <!-- НАСТРОЙКА ПАРТИИ -->
-      <div id="setup-screen">
-        <div class="setup-inner">
-          <h3 class="setup-title">Настройка партии</h3>
-          <p class="setup-sub">Выберите режим, участников и темп — колода ляжет на стол</p>
+      <!-- ЭКРАН НАСТРОЕК -->
+      <div class="setup-screen" id="setup-screen">
+        <h3 class="setup-title">Настройка партии</h3>
+        <p class="setup-sub">Режим, участники, темп и цель — колода ляжет на стол</p>
 
-          <span class="field-label">Режим игры</span>
-          <div class="mode-switch" id="mode-switch" role="group" aria-label="Режим игры">
-            <button type="button" class="mode-opt on" data-mode="online" aria-pressed="true">
-              <span class="mo-ico"><svg aria-hidden="true"><use href="#i-monitor"/></svg></span>
-              <span class="mo-txt">
-                <b>Онлайн-игра (без карт)</b>
-                <span>Виртуальные стопки на экране: приложение само тянет карты, ведёт счёт и показывает ответы.</span>
-                <span class="mo-tag">Всё в браузере</span>
-              </span>
-            </button>
-            <button type="button" class="mode-opt" data-mode="live" aria-pressed="false">
-              <span class="mo-ico"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
-              <span class="mo-txt">
-                <b>Компаньон для живых карт</b>
-                <span>Играем бумажной колодой. Соперник держит телефон, нажимает номер вытянутой карты и зачитывает критерии.</span>
-                <span class="mo-tag">Бумажная колода</span>
-              </span>
-            </button>
+        <span class="field-label">Режим игры</span>
+        <div class="mode-switch" id="mode-switch" role="group" aria-label="Режим игры">
+          <button class="mode-opt is-active" type="button" data-mode="online" aria-pressed="true">
+            <span class="mode-ico"><svg aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <span class="mode-txt">
+              <b>Онлайн-игра</b>
+              <span>Виртуальные стопки: приложение само тянет карты, ведёт счёт и открывает ответы.</span>
+              <span class="mode-tag">Всё в браузере</span>
+            </span>
+          </button>
+          <button class="mode-opt" type="button" data-mode="companion" aria-pressed="false">
+            <span class="mode-ico"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
+            <span class="mode-txt">
+              <b>Компаньон для бумажных карт</b>
+              <span>Играем живой колодой: соперник нажимает номер вытянутой карты и зачитывает тезисы.</span>
+              <span class="mode-tag">Бумажная колода</span>
+            </span>
+          </button>
+        </div>
+        <p class="mode-note" id="mode-note">Онлайн-режим: карты тянутся из виртуальных стопок, ответ скрыт на обороте пергаментной карточки.</p>
+
+        <span class="field-label">Игроки и команды</span>
+        <div class="seg" id="count-seg" role="group" aria-label="Количество игроков">
+          <button class="seg-btn" type="button" data-count="1"><b>1</b><span>Соло</span></button>
+          <button class="seg-btn is-active" type="button" data-count="2"><b>2</b><span>Дуэль</span></button>
+          <button class="seg-btn" type="button" data-count="3"><b>3</b><span>Тройка</span></button>
+          <button class="seg-btn" type="button" data-count="4"><b>4</b><span>Турнир</span></button>
+        </div>
+
+        <span class="field-label" id="names-label">Имена игроков или названия команд</span>
+        <div class="names-grid" id="names-grid"></div>
+
+        <span class="field-label">Цель партии</span>
+        <div class="opts opts-3" id="target-seg" role="radiogroup" aria-label="Цель партии">
+          <label class="opt" data-val="12"><input type="radio" name="target" value="12"><b>12</b><span>Быстрая дуэль</span></label>
+          <label class="opt is-active" data-val="20"><input type="radio" name="target" value="20" checked><b>20</b><span>Классика</span></label>
+          <label class="opt" data-val="30"><input type="radio" name="target" value="30"><b>30</b><span>Марафон</span></label>
+        </div>
+
+        <span class="field-label">Время на ответ</span>
+        <div class="opts" id="timer-seg" role="radiogroup" aria-label="Время на ответ">
+          <label class="opt" data-val="0"><input type="radio" name="timer" value="0"><b>∞</b><span>Без таймера</span></label>
+          <label class="opt" data-val="15"><input type="radio" name="timer" value="15"><b>15</b><span>Блиц</span></label>
+          <label class="opt is-active" data-val="30"><input type="radio" name="timer" value="30" checked><b>30</b><span>Стандарт</span></label>
+          <label class="opt" data-val="60"><input type="radio" name="timer" value="60"><b>60</b><span>Вдумчиво</span></label>
+        </div>
+
+        <div class="toggle-row toggle-violet">
+          <div class="toggle-txt">
+            <b>Тайные грамоты</b>
+            <span>Скрытая цель каждому игроку: +3 балла в финале при выполнении</span>
           </div>
-          <p class="mode-note" id="mode-note">Онлайн-режим: карты тянутся из виртуальных стопок, ответы скрыты на обороте пергаментной карточки.</p>
+          <label class="switch">
+            <input type="checkbox" id="toggle-charters" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-state" id="charters-state">ВКЛ</span>
+          </label>
+        </div>
 
-          <span class="field-label">Игроки и команды</span>
-          <div class="seg" id="count-seg" role="group" aria-label="Количество игроков">
-            <button type="button" class="seg-btn" data-count="1"><b>1</b><span>Соло</span></button>
-            <button type="button" class="seg-btn on" data-count="2"><b>2</b><span>Дуэль</span></button>
-            <button type="button" class="seg-btn" data-count="3"><b>3</b><span>Тройка</span></button>
-            <button type="button" class="seg-btn" data-count="4"><b>4</b><span>Турнир</span></button>
+        <div class="toggle-row">
+          <div class="toggle-txt">
+            <b>Царские указы</b>
+            <span>Финальное испытание или милость в окне победы</span>
           </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-decrees" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-state" id="decrees-state">ВКЛ</span>
+          </label>
+        </div>
 
-          <span class="field-label" id="names-label">Имена игроков или названия команд</span>
-          <div class="names-grid" id="names-grid"></div>
+        <p class="setup-hint" id="setup-hint">Классическая дуэль: ход переходит после каждой карты, на ответ — 30 секунд, цель — 20 баллов.</p>
 
-          <span class="field-label">Время на ответ</span>
-          <div class="t-opts" id="timer-seg" role="radiogroup" aria-label="Время на ответ">
-            <label class="t-opt" data-val="0"><input type="radio" name="tmode" value="0"><b>∞</b><span>Без таймера</span></label>
-            <label class="t-opt" data-val="15"><input type="radio" name="tmode" value="15"><b>15</b><span>секунд (Блиц)</span></label>
-            <label class="t-opt on" data-val="30"><input type="radio" name="tmode" value="30" checked><b>30</b><span>секунд (Стандарт)</span></label>
-            <label class="t-opt" data-val="60"><input type="radio" name="tmode" value="60"><b>60</b><span>секунд (Вдумчиво)</span></label>
-          </div>
+        <div class="preset-row">
+          <button class="btn btn-ghost btn-sm preset-btn" type="button" data-preset="teams"><svg aria-hidden="true"><use href="#i-swords"/></svg>Командный 2×2</button>
+          <button class="btn btn-ghost btn-sm preset-btn" type="button" data-preset="blitz"><svg aria-hidden="true"><use href="#i-hourglass"/></svg>Блиц 15 секунд</button>
+          <button class="btn btn-ghost btn-sm preset-btn" type="button" data-preset="companion"><svg aria-hidden="true"><use href="#i-hand"/></svg>Живая колода</button>
+          <button class="btn btn-ghost btn-sm preset-btn" type="button" data-preset="solo"><svg aria-hidden="true"><use href="#i-quill"/></svg>Соло-тренировка</button>
+        </div>
 
-          <span class="field-label">Цель партии</span>
-          <div class="t-opts three" id="target-seg" role="radiogroup" aria-label="Цель партии">
-            <label class="t-opt" data-val="12"><input type="radio" name="target" value="12"><b>12</b><span>Быстрая дуэль (12 баллов)</span></label>
-            <label class="t-opt on" data-val="20"><input type="radio" name="target" value="20" checked><b>20</b><span>Классика (20 баллов)</span></label>
-            <label class="t-opt" data-val="30"><input type="radio" name="target" value="30"><b>30</b><span>Марафон (30 баллов)</span></label>
-          </div>
-
-          <div class="decree-row gramota">
-            <div class="dr-txt"><b>Тайные грамоты (скрытые цели)</b><span>Каждый игрок получает секретное задание: +3 балла в финале при выполнении</span></div>
-            <label class="switch"><input type="checkbox" id="gramota-toggle" checked><span class="sw-track"><span class="sw-thumb"></span></span><span class="sw-state" id="gramota-state">ВКЛ</span></label>
-          </div>
-          <div class="decree-row">
-            <div class="dr-txt"><b>Царские указы (испытания в финале)</b><span>Случайный указ в окне победы: опала, испытание или царская милость</span></div>
-            <label class="switch"><input type="checkbox" id="decree-toggle" checked><span class="sw-track"><span class="sw-thumb"></span></span><span class="sw-state" id="decree-state">ВКЛ</span></label>
-          </div>
-
-          <p class="mode-hint" id="mode-hint">Классическая дуэль: ход переходит после каждой карты, на ответ — 30 секунд, цель — 20 баллов.</p>
-
-          <div class="preset-row">
-            <button class="btn btn-ghost btn-sm preset-btn" data-mode="teams" type="button"><svg aria-hidden="true"><use href="#i-swords"/></svg>Командный 2×2</button>
-            <button class="btn btn-ghost btn-sm preset-btn" data-mode="blitz" type="button"><svg aria-hidden="true"><use href="#i-hourglass"/></svg>Блиц 15 секунд</button>
-            <button class="btn btn-ghost btn-sm preset-btn" data-mode="live" type="button"><svg aria-hidden="true"><use href="#i-hand"/></svg>Живая колода</button>
-            <button class="btn btn-ghost btn-sm preset-btn" data-mode="solo" type="button"><svg aria-hidden="true"><use href="#i-quill"/></svg>Соло-тренировка</button>
-          </div>
-
-          <div class="setup-actions">
-            <button class="btn btn-primary btn-lg" id="btn-start" type="button"><svg aria-hidden="true"><use href="#i-crown"/></svg>Начать партию</button>
-            <div class="setup-links">
-              <button class="btn btn-ghost btn-sm hidden" id="btn-resume" type="button"><svg aria-hidden="true"><use href="#i-flip"/></svg>Вернуться к текущей партии</button>
-              <a class="btn btn-ghost btn-sm" href="#catalog"><svg aria-hidden="true"><use href="#i-book"/></svg>Каталог карт для подготовки</a>
-            </div>
-          </div>
+        <div class="setup-actions">
+          <button class="btn btn-primary btn-lg" id="btn-start" type="button"><svg aria-hidden="true"><use href="#i-crown"/></svg>Начать партию</button>
+          <button class="btn btn-ghost" id="btn-resume" type="button" hidden><svg aria-hidden="true"><use href="#i-flip"/></svg>Вернуться к текущей партии</button>
         </div>
       </div>
 
-      <!-- ИГРА -->
-      <div id="game-screen" class="hidden">
+      <!-- ИГРОВОЕ ПОЛЕ -->
+      <div class="game-screen" id="game-screen" hidden>
+
         <div class="scoreboard" id="scoreboard" aria-label="Табло счёта"></div>
 
-        <div class="turnbar">
-          <div class="turn-id">
+        <div class="turnbar" id="turnbar">
+          <div class="turn-info">
             <span class="turn-over" id="turn-label">Текущий ход</span>
             <div class="turn-name-row">
               <b id="turn-name">Игрок 1</b>
-              <span class="mode-pill online" id="mode-pill"><svg aria-hidden="true"><use id="mode-pill-ico" href="#i-monitor"/></svg><span id="mode-pill-txt">Онлайн</span></span>
-              <span class="turn-pill" id="turn-count">Ход 1</span>
-              <span class="turn-pill" id="target-pill">Цель: 20</span>
-              <span class="solo-chip hidden" id="solo-chip">Соло-тренировка</span>
-              <span class="intercept-chip hidden" id="intercept-chip">Перехват хода</span>
-              <span class="fate-chip hidden" id="fate-chip">Вызов судьбы</span>
-              <span class="bluff-chip hidden" id="bluff-chip">Не верю!</span>
-              <span class="auction-chip hidden" id="auction-chip">Аукцион</span>
-              <span class="coup-chip hidden" id="coup-chip">Переворот</span>
+              <span class="chip chip-mode" id="chip-mode"><svg aria-hidden="true"><use id="chip-mode-icon" href="#i-monitor"/></svg><span id="chip-mode-text">Онлайн</span></span>
+              <span class="chip" id="chip-turn">Ход 1</span>
+              <span class="chip" id="chip-target">Цель: 20</span>
+              <span class="chip chip-fate" id="chip-fate" hidden>Вызов судьбы</span>
+              <span class="chip chip-bluff" id="chip-bluff" hidden>Не верю!</span>
+              <span class="chip chip-coup" id="chip-coup" hidden>Переворот</span>
+              <span class="chip chip-intercept" id="chip-intercept" hidden>Перехват</span>
             </div>
           </div>
-          <div class="timer" id="timer" role="timer" aria-label="Таймер ответа">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fg" id="ring-fg" cx="32" cy="32" r="26"/></svg>
-            <div class="timer-num"><b id="timer-sec">30</b><span id="timer-cap">сек</span></div>
-          </div>
+
+          <button class="timer-box" id="timer-box" type="button" aria-label="Таймер: нажмите, чтобы поставить на паузу" title="Нажмите, чтобы поставить отсчёт на паузу">
+            <svg class="timer-ring" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-bg" cx="32" cy="32" r="26"/>
+              <circle class="ring-fg" id="timer-ring" cx="32" cy="32" r="26"/>
+            </svg>
+            <span class="timer-inner">
+              <b id="timer-value">30</b>
+              <span id="timer-caption">сек</span>
+            </span>
+            <span class="timer-pause-mark" id="timer-pause-mark" hidden><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+          </button>
+
           <div class="turn-actions">
-            <button class="btn btn-ghost btn-sm" id="btn-stats" type="button"><svg aria-hidden="true"><use href="#i-chart"/></svg>Статистика партии</button>
+            <button class="btn btn-ghost btn-sm" id="btn-stats" type="button"><svg aria-hidden="true"><use href="#i-chart"/></svg>Статистика</button>
             <button class="btn btn-ghost btn-sm" id="btn-settings" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Настройки / Новая игра</button>
           </div>
         </div>
 
-        <div class="intrigue-zone">
-          <div class="coup-alert hidden" id="coup-alert">
-            <div class="ca-head"><svg aria-hidden="true"><use href="#i-coup"/></svg><b>Престол шатается: до победы 4 балла или меньше!</b></div>
-            <p id="coup-alert-text"></p>
-            <button class="btn btn-coup" id="btn-coup" type="button"><svg aria-hidden="true"><use href="#i-coup"/></svg>Объявить Дворцовый переворот!</button>
-          </div>
-          <div class="auction-panel hidden" id="auction-panel">
-            <div class="ap-head"><svg aria-hidden="true"><use href="#i-gavel"/></svg><b>Аукцион знаний — стопка IV</b></div>
-            <p>Объявите ставку заранее: сколько тезисов вы раскроете? Ставка выполнена — <b>+1 балл за смелость</b>. Не дотянули — 0 баллов и ход переходит дальше. Можно тянуть и без ставки.</p>
-            <div class="auction-btns">
-              <button class="btn btn-ghost" id="btn-auction-plain" type="button"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Тянуть обычно</button>
-              <button class="btn btn-primary" id="btn-auction-2" type="button"><svg aria-hidden="true"><use href="#i-gavel"/></svg>Ставка: 2 тезиса</button>
-              <button class="btn btn-primary" id="btn-auction-3" type="button"><svg aria-hidden="true"><use href="#i-crown"/></svg>Ставка: все 3 тезиса</button>
-              <button class="btn btn-ghost btn-sm" id="btn-auction-cancel" type="button">Отмена</button>
-            </div>
-          </div>
+        <div class="coup-alert" id="coup-alert" hidden>
+          <div class="coup-alert-head"><svg aria-hidden="true"><use href="#i-coup"/></svg><b>Престол шатается: до победы 4 балла или меньше</b></div>
+          <p id="coup-alert-text"></p>
         </div>
 
-        <div class="table-grid" id="table-grid">
-          <!-- Панель живой колоды (режим компаньона) -->
-          <div class="live-col hidden" id="live-col">
-            <div class="live-panel">
-              <div class="lp-top">
-                <span class="lp-top-title"><svg aria-hidden="true"><use href="#i-hand"/></svg>Панель бумажной колоды • №1–№32</span>
-                <span class="lp-stats">
-                  <span class="lp-stat"><b id="lp-left">32</b>в колоде</span>
-                  <span class="lp-stat"><b id="lp-played">0</b>сыграно</span>
-                  <span class="lp-stat"><b id="lp-vetoed">0</b>в отбое</span>
-                </span>
-              </div>
-              <div class="lp-instruction" id="lp-instruction">
-                <svg aria-hidden="true"><use id="lp-instruction-ico" href="#i-hand"/></svg>
-                <span id="lp-instruction-text">Соперник тянет бумажную карту — нажмите её номер ниже. Таймер запустится сразу.</span>
-                <button class="btn btn-ghost btn-sm hidden" id="lp-cancel" type="button">Отменить жребий</button>
-              </div>
-              <div class="lp-groups" id="lp-groups"></div>
-              <div class="lp-legend">
-                <span><i class="lg-current"></i>текущая карта</span>
-                <span><i class="lg-played"></i>сыграна</span>
-                <span><i class="lg-veto"></i>сброшена вето</span>
-                <span>цвета стопок: I — золото, II — бордо, III — патина, IV — сталь</span>
-              </div>
-              <div class="fate-wrap">
-                <button class="btn btn-fate" id="btn-fate-live" type="button"><svg aria-hidden="true"><use href="#i-dice"/></svg><span id="fate-live-label">Вызов судьбы (жребий укажет стопку)</span></button>
-                <p class="fate-note">Жребий выберет стопку, из которой тянут бумажную карту. За полный ответ — <b>+0,5 балла «За отвагу полководца»</b>.</p>
+        <div class="play-area" id="play-area">
+          <aside class="pick-panel">
+            <div class="pick-head">
+              <span class="pick-title" id="pick-title">Стопки колоды</span>
+              <span class="pick-count" id="pick-count">32 / 32</span>
+            </div>
+
+            <div class="decks" id="decks-panel"></div>
+
+            <div class="numbers-panel" id="numbers-panel" hidden>
+              <p class="numbers-note" id="numbers-note">Соперник тянет бумажную карту — нажмите её номер. Таймер запустится сразу.</p>
+              <div class="numbers-grid" id="numbers-grid"></div>
+              <div class="numbers-legend">
+                <span><i class="lg lg-current"></i>в игре</span>
+                <span><i class="lg lg-played"></i>сыграна</span>
+                <span><i class="lg lg-veto"></i>в отбое</span>
               </div>
             </div>
-          </div>
 
-          <!-- Виртуальные стопки (онлайн-режим) -->
-          <div class="decks-col" id="decks-col">
-            <div class="decks-head"><span>Стопки колоды</span><span class="decks-left" id="decks-left">32 / 32</span></div>
-            <div class="decks" id="decks"></div>
-            <div class="fate-wrap">
-              <button class="btn btn-fate" id="btn-fate" type="button"><svg aria-hidden="true"><use href="#i-dice"/></svg>Вызов судьбы (Случайная стопка)</button>
-              <p class="fate-note">Жребий выберет стопку сам. За полный ответ — <b>+0,5 балла «За отвагу полководца»</b>.</p>
-            </div>
-          </div>
+            <button class="btn btn-fate" id="btn-fate" type="button">
+              <svg aria-hidden="true"><use href="#i-dice"/></svg>Вызов судьбы (+1 б. на III–IV)
+            </button>
+            <p class="fate-note">Жребий тянет карту из случайной непустой стопки. За полный ответ на сложной карте стопки <b>III</b> или <b>IV</b> — <b>+1 балл</b> за отвагу.</p>
+          </aside>
 
-          <!-- Сцена с 3D-картой -->
           <div class="stage-col">
-            <div class="stage" id="stage">
-              <div class="streak-banner hidden" id="streak-banner"><svg aria-hidden="true"><use href="#i-crown"/></svg><span>Полководческая серия! +1 балл</span></div>
-              <div class="fate-banner hidden" id="fate-banner"><svg aria-hidden="true"><use href="#i-dice"/></svg><span>За отвагу полководца! +0,5 балла</span></div>
-              <div class="bluff-banner hidden" id="bluff-banner"><svg aria-hidden="true"><use href="#i-masks"/></svg><span id="bluff-banner-text">Блеф раскрыт!</span></div>
-              <div class="coup-banner hidden" id="coup-banner"><svg aria-hidden="true"><use href="#i-coup"/></svg><span id="coup-banner-text">Дворцовый переворот!</span></div>
+            <div class="card-stage" id="card-stage">
+              <div class="stage-banner" id="stage-banner" hidden><svg aria-hidden="true"><use id="stage-banner-icon" href="#i-crown"/></svg><span id="stage-banner-text"></span></div>
 
-              <div class="card-placeholder" id="placeholder">
-                <div class="ph-card">
-                  <svg class="ph-orn" aria-hidden="true"><use id="ph-orn-use" href="#o-star"/></svg>
-                  <p class="ph-title" id="ph-title">Вытяните карту</p>
-                  <p class="ph-sub" id="ph-sub">Выберите любую из четырёх стопок — или доверьтесь жребию «Вызова судьбы».</p>
-                  <button class="btn btn-primary btn-sm ph-btn hidden" id="ph-btn" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Новая партия</button>
-                </div>
+              <div class="card-placeholder" id="card-placeholder">
+                <svg class="ph-orn" aria-hidden="true"><use href="#o-star"/></svg>
+                <p class="ph-title" id="ph-title">Вытяните карту</p>
+                <p class="ph-sub" id="ph-sub">Выберите стопку слева — или доверьтесь жребию «Вызова судьбы».</p>
               </div>
 
-              <div class="card-wrap hidden" id="card-wrap">
-                <div class="card3d">
-                  <div class="card-inner" id="card-inner">
-                    <!-- Лицевая сторона: вопрос -->
-                    <div class="card-face card-front">
-                      <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <div class="face-ribbon">
-                        <div class="ribbon-left"><span class="card-num" id="f-num">Карта № 1</span><span class="card-cat" id="f-cat">I. Даты</span></div>
-                        <div class="ribbon-right"><span class="face-tag">Вопрос</span><span class="face-value" id="f-value">до 1</span></div>
-                      </div>
-                      <div class="face-body" id="f-body">
-                        <div class="card-marks" id="f-marks"></div>
-                        <svg class="face-divider" viewBox="0 0 220 20" aria-hidden="true"><use href="#o-fleuron"/></svg>
-                        <p class="q-text" id="f-q"></p>
-                        <svg class="face-divider" viewBox="0 0 220 20" aria-hidden="true"><use href="#o-fleuron"/></svg>
-                        <div class="era-plate front-era" id="f-era-plate"><svg aria-hidden="true"><use href="#i-hourglass"/></svg><span class="ep-cap">Эпоха / Век</span><span id="f-era"></span></div>
-                      </div>
-                      <button class="hint-card-btn" id="btn-hint" type="button"><svg aria-hidden="true"><use href="#i-lamp"/></svg><span id="hint-label">Подсказка эпохи (−1 балл)</span></button>
-                      <div class="face-foot"><svg aria-hidden="true"><use href="#i-crown"/></svg>Русь — Империя • 862–1917</div>
+              <div class="card-3d" id="card-3d" hidden>
+                <div class="card-inner" id="card-inner">
+                  <div class="card-face card-front">
+                    <svg class="face-corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <svg class="face-corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <svg class="face-corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <svg class="face-corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <div class="face-ribbon">
+                      <span class="face-num" id="card-num">Карта № 1</span>
+                      <span class="face-cat" id="card-cat">I. Даты</span>
+                      <span class="face-price" id="card-price">1 балл</span>
                     </div>
-                    <!-- Оборот: ответ и критерии -->
-                    <div class="card-face card-back">
-                      <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
-                      <div class="face-ribbon">
-                        <div class="ribbon-left"><span class="card-num" id="b-num">Карта № 1</span><span class="card-cat" id="b-cat">I. Даты</span></div>
-                        <div class="ribbon-right"><span class="face-tag">Ответ</span><span class="face-value" id="b-value">до 1</span></div>
+                    <div class="face-body">
+                      <span class="face-tag">Вопрос</span>
+                      <svg class="face-divider" viewBox="0 0 220 20" aria-hidden="true"><use href="#o-fleuron"/></svg>
+                      <p class="face-question" id="card-question"></p>
+                      <svg class="face-divider" viewBox="0 0 220 20" aria-hidden="true"><use href="#o-fleuron"/></svg>
+                      <div class="era-plate" id="card-era-plate" hidden>
+                        <svg aria-hidden="true"><use href="#i-hourglass"/></svg>
+                        <span class="era-cap">Эпоха</span><span id="card-era"></span>
                       </div>
-                      <div class="face-body" id="b-body">
-                        <span class="timeout-badge hidden" id="timeout-badge"><svg aria-hidden="true"><use href="#i-hourglass"/></svg>Время вышло</span>
-                        <div class="era-plate"><svg aria-hidden="true"><use href="#i-hourglass"/></svg><span class="ep-cap">Эпоха / Век</span><span id="b-era"></span></div>
-                        <p class="a-text" id="b-a"></p>
-                        <div class="crit-block hidden" id="b-crit">
-                          <span class="crit-title" id="b-crit-title">Критерии оценивания</span>
-                          <ol class="crit-list" id="b-crit-list"></ol>
-                        </div>
-                        <svg class="face-divider" viewBox="0 0 220 20" aria-hidden="true"><use href="#o-fleuron"/></svg>
-                        <span class="note-label">Историческая справка</span>
-                        <p class="note-text" id="b-note"></p>
-                      </div>
-                      <div class="face-foot"><svg aria-hidden="true"><use href="#i-crown"/></svg>Русь — Империя • 862–1917</div>
                     </div>
+                    <div class="face-foot"><svg aria-hidden="true"><use href="#i-crown"/></svg>Русь — Империя • 862–1917</div>
+                  </div>
+
+                  <div class="card-face card-back">
+                    <svg class="face-corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <svg class="face-corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <svg class="face-corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <svg class="face-corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
+                    <div class="face-ribbon">
+                      <span class="face-num" id="card-num-back">Карта № 1</span>
+                      <span class="face-cat" id="card-cat-back">I. Даты</span>
+                      <span class="face-tag face-tag-answer">Ответ</span>
+                    </div>
+                    <div class="face-body face-body-answer">
+                      <span class="timeout-badge" id="timeout-badge" hidden><svg aria-hidden="true"><use href="#i-hourglass"/></svg>Время вышло</span>
+                      <p class="face-answer" id="card-answer"></p>
+                      <div class="theses" id="card-theses" hidden>
+                        <span class="theses-title" id="theses-title">Тезисы оценивания</span>
+                        <ol class="theses-list" id="theses-list"></ol>
+                      </div>
+                      <svg class="face-divider" viewBox="0 0 220 20" aria-hidden="true"><use href="#o-fleuron"/></svg>
+                      <span class="note-cap">Историческая справка</span>
+                      <p class="face-note" id="card-explanation"></p>
+                    </div>
+                    <div class="face-foot"><svg aria-hidden="true"><use href="#i-crown"/></svg>Русь — Империя • 862–1917</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Управление ходом -->
-            <div class="controls">
-              <div class="live-actions hidden" id="live-actions">
-                <button class="btn btn-ghost" id="btn-live-hint" type="button"><svg aria-hidden="true"><use href="#i-lamp"/></svg><span id="live-hint-label">Подсказка эпохи (−1 балл)</span></button>
-                <button class="btn btn-bluff" id="btn-live-bluff" type="button"><svg aria-hidden="true"><use href="#i-masks"/></svg>Соперник кричит: НЕ ВЕРЮ!</button>
-                <button class="btn btn-veto" id="btn-live-veto" type="button"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="live-veto-label">Использовать Вето (КД 4 хода)</span></button>
-              </div>
-              <div class="question-row hidden" id="question-row">
+            <div class="card-controls">
+              <div class="control-row" id="row-question" hidden>
                 <button class="btn btn-primary" id="btn-flip" type="button"><svg aria-hidden="true"><use href="#i-flip"/></svg><span id="flip-label">Показать ответ</span></button>
-                <button class="btn btn-veto" id="btn-veto" type="button" title="Думское право вето: сбросить карту без штрафа, перезарядка 4 хода"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Использовать Вето</span></button>
+                <button class="btn btn-veto" id="btn-veto" type="button"><svg aria-hidden="true"><use href="#i-shield"/></svg><span id="veto-label">Использовать Вето</span></button>
               </div>
-              <div class="bluff-zone hidden" id="bluff-zone">
+
+              <div class="control-row control-row-3" id="row-tactics" hidden>
+                <button class="btn btn-ghost" id="btn-hint" type="button"><svg aria-hidden="true"><use href="#i-lamp"/></svg><span id="hint-label">Подсказка эпохи (-1 балл)</span></button>
                 <button class="btn btn-bluff" id="btn-bluff" type="button"><svg aria-hidden="true"><use href="#i-masks"/></svg>Соперник кричит: НЕ ВЕРЮ!</button>
-                <div class="bluff-chooser hidden" id="bluff-chooser">
-                  <p>Кто именно сомневается в ответе? Выберите соперника — он поставит 1 балл против вашей правоты.</p>
-                  <div class="bluff-chooser-btns" id="bluff-chooser-btns"></div>
-                </div>
+                <button class="btn btn-coup" id="btn-coup" type="button" hidden><svg aria-hidden="true"><use href="#i-coup"/></svg>Дворцовый переворот</button>
               </div>
-              <div class="bluff-badge hidden" id="bluff-badge"><svg aria-hidden="true"><use href="#i-masks"/></svg><span id="bluff-badge-text"></span></div>
-              <div class="grade-rubric hidden" id="grade-rubric"></div>
-              <p class="grade-cap hidden" id="grade-cap"></p>
-              <div class="intercept-panel hidden" id="intercept-panel">
+
+              <div class="bluff-chooser" id="bluff-chooser" hidden>
+                <p>Кто именно сомневается? Выберите соперника — он ставит 1 балл против вашей правоты.</p>
+                <div class="bluff-chooser-btns" id="bluff-chooser-btns"></div>
+              </div>
+
+              <div class="bluff-badge" id="bluff-badge" hidden>
+                <svg aria-hidden="true"><use href="#i-masks"/></svg><span id="bluff-badge-text"></span>
+              </div>
+
+              <div class="grade-rubric" id="grade-rubric" hidden></div>
+              <p class="grade-note" id="grade-note" hidden></p>
+
+              <div class="intercept-panel" id="intercept-panel" hidden>
                 <p id="intercept-text"></p>
                 <div class="intercept-btns">
-                  <button class="btn btn-primary" id="btn-intercept" type="button"><svg aria-hidden="true"><use href="#i-swords"/></svg>Перехват соперником!</button>
+                  <button class="btn btn-primary" id="btn-intercept" type="button"><svg aria-hidden="true"><use href="#i-swords"/></svg>Перехват хода</button>
                   <button class="btn btn-ghost" id="btn-pass" type="button">Пас</button>
                 </div>
               </div>
+
               <p class="game-hint" id="game-hint" aria-live="polite">Вытяните карту из любой стопки.</p>
-              <p class="kbd-hint"><kbd>Пробел</kbd> — ответ · <kbd>H</kbd> — подсказка · <kbd>V</kbd> — вето · <kbd>F</kbd> — судьба · <kbd>B</kbd> — не верю · <kbd>0</kbd>–<kbd>3</kbd> — оценка</p>
+              <p class="kbd-hint"><kbd>Пробел</kbd> ответ · <kbd>H</kbd> подсказка · <kbd>V</kbd> вето · <kbd>F</kbd> судьба · <kbd>B</kbd> не верю · <kbd>P</kbd> пауза · <kbd>0</kbd>–<kbd>3</kbd> оценка</p>
             </div>
           </div>
         </div>
 
-        <!-- Живая летопись партии -->
-        <div class="chronicle-log open" id="chronicle-log">
-          <button class="cl-toggle" id="cl-toggle" type="button" aria-expanded="true">
-            <svg class="cl-scroll-ico" aria-hidden="true"><use href="#i-quill"/></svg>
-            <span class="cl-name">Живая летопись партии</span>
-            <span class="cl-count" id="cl-count">0 записей</span>
-            <svg class="cl-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <div class="chronicle" id="chronicle">
+          <button class="chronicle-toggle" id="chronicle-toggle" type="button" aria-expanded="true" aria-controls="chronicle-body">
+            <svg class="chronicle-ico" aria-hidden="true"><use href="#i-quill"/></svg>
+            <span class="chronicle-name">Живая летопись партии</span>
+            <span class="chronicle-count" id="chronicle-count">0 записей</span>
+            <svg class="chronicle-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
           </button>
-          <div class="cl-body"><div class="cl-scroll" id="cl-scroll"><p class="cl-empty">Летопись ещё не начата — сделайте первый ход, и летописец возьмётся за перо.</p></div></div>
+          <div class="chronicle-body" id="chronicle-body">
+            <div class="chronicle-list" id="chronicle-list">
+              <p class="chronicle-empty">Летопись ещё не начата — сделайте первый ход, и летописец возьмётся за перо.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -539,2085 +653,397 @@
 
 <!-- ================= КОДЕКС ДУЭЛИ ================= -->
 <section class="section" id="rules">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал II • Устав игры</span>
-      <h2>Кодекс дуэли</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Шесть свитков устава. Наведите — свиток вспыхнет золотом; нажмите — перевернётся и раскроет правило на обороте. Как пергаментная карта за игровым столом.</p>
-    </div>
-    <div class="rules-toolbar reveal">
-      <button class="btn btn-primary" id="btn-rules-all" type="button"><svg aria-hidden="true"><use href="#i-flip"/></svg><span id="rules-all-label">Развернуть все правила</span></button>
-      <button class="btn btn-ghost" id="btn-rules-random" type="button"><svg aria-hidden="true"><use href="#i-dice"/></svg>Открыть случайный свиток</button>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-over">Зал II • Устав игры</span>
+      <h2 class="section-title">Кодекс дуэли</h2>
+      <svg class="section-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+      <p class="section-lead">Шесть свитков устава. Нажмите на свиток — он перевернётся и раскроет правило на обороте. Все баллы в игре — целые числа.</p>
+      <div class="section-actions">
+        <button class="btn btn-primary" id="btn-rules-all" type="button"><svg aria-hidden="true"><use href="#i-flip"/></svg><span id="rules-all-label">Развернуть все</span></button>
+      </div>
     </div>
     <div class="rules-grid" id="rules-grid"></div>
   </div>
 </section>
 
-<!-- ================= ЭНЦИКЛОПЕДИЯ ================= -->
+<!-- ================= ЭПОХИ И ЭНЦИКЛОПЕДИЯ ================= -->
 <section class="section" id="encyclopedia">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал III • Читальный зал</span>
-      <h2>Историческая энциклопедия (862–1917)</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Большое справочное издание к колоде: статьи по четырём эпохам, картины-иллюстрации, ключевые даты, портреты деятелей, цитаты источников и связи с картами дуэли. Выбирайте эпоху слева — и читайте подробный разбор справа.</p>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-over">Зал III • Читальный зал</span>
+      <h2 class="section-title">Эпохи и Энциклопедия (862–1917)</h2>
+      <svg class="section-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+      <p class="section-lead">Пять эпох русской истории: музейная картина, подробная статья, портреты правителей и тренировка вопросов именно этой эпохи.</p>
     </div>
 
-    <div class="enc-toolbar frame reveal" style="--d:.05s">
-      <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <div class="enc-toolbar-row">
-        <label class="enc-search">
-          <svg aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="text" id="enc-search" placeholder="Поиск по статьям, датам, именам и терминам…" aria-label="Поиск по энциклопедии" autocomplete="off">
-          <button type="button" class="enc-search-clear hidden" id="enc-search-clear" aria-label="Очистить поиск"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-        </label>
-        <div class="enc-tools">
-          <label class="enc-select-wrap">
-            <span class="enc-select-label">Порядок</span>
-            <select id="enc-sort" aria-label="Порядок статей">
-              <option value="chrono">Хронологический</option>
-              <option value="alpha">По алфавиту</option>
-              <option value="depth">По глубине статьи</option>
-            </select>
-          </label>
-          <label class="switch enc-saved-switch">
-            <input type="checkbox" id="enc-only-saved">
-            <span class="sw-track"><span class="sw-thumb"></span></span>
-            Только закладки
-          </label>
-          <span class="enc-count" id="enc-count">Статей: <b>0</b></span>
+    <div class="enc-tabs" id="enc-tabs" role="tablist" aria-label="Эпохи энциклопедии"></div>
+
+    <div class="panel enc-panel">
+      <svg class="panel-corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
+
+      <div class="enc-layout">
+        <figure class="enc-figure">
+          <div class="enc-frame">
+            <img id="enc-img" src="ep1.jpg" alt="Иллюстрация эпохи" loading="lazy">
+          </div>
+          <figcaption class="enc-caption" id="enc-caption"></figcaption>
+        </figure>
+
+        <div class="enc-content">
+          <span class="enc-kicker" id="enc-kicker"></span>
+          <h3 class="enc-title" id="enc-title"></h3>
+          <p class="enc-lead" id="enc-lead"></p>
+          <div class="enc-meta" id="enc-meta"></div>
+          <article class="enc-article" id="enc-article"></article>
+
+          <div class="enc-quote" id="enc-quote">
+            <svg class="enc-quote-ico" aria-hidden="true"><use href="#i-quote"/></svg>
+            <blockquote>
+              <p id="enc-quote-text"></p>
+              <cite id="enc-quote-src"></cite>
+            </blockquote>
+          </div>
+
+          <h4 class="enc-subtitle"><svg aria-hidden="true"><use href="#i-medal"/></svg>Правители и деятели эпохи</h4>
+          <div class="enc-persons" id="enc-persons"></div>
+
+          <div class="enc-actions">
+            <button class="btn btn-primary" id="btn-train-era" type="button"><svg aria-hidden="true"><use href="#i-grid"/></svg>Тренировать вопросы этой эпохи</button>
+          </div>
         </div>
       </div>
-      <div class="enc-chips" id="enc-chips" role="group" aria-label="Фильтр по типу материала"></div>
-    </div>
-
-    <div class="enc-layout reveal" style="--d:.12s">
-      <aside class="enc-rail" id="enc-rail" aria-label="Навигация по энциклопедии">
-        <div class="enc-rail-block">
-          <h3 class="enc-rail-title"><svg aria-hidden="true"><use href="#i-compass"/></svg>Эпохи</h3>
-          <div class="enc-era-tabs" id="enc-era-tabs" role="tablist" aria-label="Эпохи энциклопедии"></div>
-        </div>
-        <div class="enc-rail-block enc-rail-list">
-          <h3 class="enc-rail-title"><svg aria-hidden="true"><use href="#i-list"/></svg>Статьи эпохи <span class="enc-rail-count" id="enc-rail-count">0</span></h3>
-          <div class="enc-article-list" id="enc-article-list" role="listbox" aria-label="Список статей"></div>
-          <p class="enc-list-empty hidden" id="enc-list-empty">По этому запросу статей не найдено — измените фильтр или эпоху.</p>
-        </div>
-        <div class="enc-rail-block enc-rail-hint">
-          <svg aria-hidden="true"><use href="#i-lamp"/></svg>
-          <p>Совет: прочитав статью, открывайте связанные карты колоды — так материал закрепляется перед дуэлью.</p>
-        </div>
-      </aside>
-
-      <article class="enc-reader frame" id="enc-reader" aria-live="polite">
-        <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-        <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-        <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-        <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
-
-        <div class="enc-reader-bar">
-          <span class="enc-crumb" id="enc-crumb"><svg aria-hidden="true"><use href="#i-books"/></svg><span id="enc-crumb-text">Энциклопедия</span></span>
-          <div class="enc-reader-tools">
-            <div class="enc-font" role="group" aria-label="Размер текста">
-              <button type="button" id="enc-font-minus" aria-label="Уменьшить шрифт"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
-              <span id="enc-font-value">Aa</span>
-              <button type="button" id="enc-font-plus" aria-label="Увеличить шрифт"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-            </div>
-            <button type="button" class="enc-tool" id="enc-bookmark" aria-pressed="false" title="Добавить статью в закладки"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span>Закладка</span></button>
-            <button type="button" class="enc-tool" id="enc-copy" title="Скопировать ссылку на статью"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Ссылка</span></button>
-            <button type="button" class="enc-tool" id="enc-print" title="Распечатать статью"><svg aria-hidden="true"><use href="#i-printer"/></svg><span>Печать</span></button>
-          </div>
-          <div class="enc-progress" aria-hidden="true"><i id="enc-progress-bar"></i></div>
-        </div>
-
-        <div class="enc-scroll" id="enc-scroll">
-          <div class="enc-empty" id="enc-empty">
-            <svg class="enc-empty-orn" aria-hidden="true"><use href="#o-star"/></svg>
-            <h3>Выберите статью слева</h3>
-            <p>Энциклопедия охватывает четыре эпохи: Древнюю Русь, Московское царство, Смуту и империю, а также империю конца Нового времени. Каждая статья снабжена картиной-иллюстрацией, ключевыми датами и связями с картами дуэли.</p>
-            <button class="btn btn-primary btn-sm" id="enc-open-first" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Открыть первую статью</button>
-          </div>
-
-          <div class="enc-article hidden" id="enc-article">
-            <figure class="enc-figure">
-              <div class="enc-art" id="enc-art" role="img" aria-label="Иллюстрация к статье"></div>
-              <figcaption class="enc-art-caption" id="enc-art-caption"></figcaption>
-            </figure>
-
-            <header class="enc-head">
-              <span class="enc-kicker" id="enc-kicker"></span>
-              <h3 class="enc-title" id="enc-title"></h3>
-              <p class="enc-lead" id="enc-lead"></p>
-              <div class="enc-meta" id="enc-meta"></div>
-            </header>
-
-            <div class="enc-body" id="enc-body"></div>
-
-            <section class="enc-block" id="enc-facts-block">
-              <h4 class="enc-block-title"><svg aria-hidden="true"><use href="#i-list"/></svg>Ключевые факты</h4>
-              <div class="enc-facts" id="enc-facts"></div>
-            </section>
-
-            <section class="enc-block" id="enc-quote-block">
-              <blockquote class="enc-quote">
-                <svg class="enc-quote-ico" aria-hidden="true"><use href="#i-quote"/></svg>
-                <p id="enc-quote-text"></p>
-                <cite id="enc-quote-src"></cite>
-              </blockquote>
-            </section>
-
-            <section class="enc-block" id="enc-timeline-block">
-              <h4 class="enc-block-title"><svg aria-hidden="true"><use href="#i-hourglass"/></svg>Ход событий</h4>
-              <ol class="enc-timeline" id="enc-timeline"></ol>
-            </section>
-
-            <section class="enc-block" id="enc-persons-block">
-              <h4 class="enc-block-title"><svg aria-hidden="true"><use href="#i-medal"/></svg>Лица эпохи</h4>
-              <div class="enc-persons" id="enc-persons"></div>
-            </section>
-
-            <section class="enc-block" id="enc-gallery-block">
-              <h4 class="enc-block-title"><svg aria-hidden="true"><use href="#i-frame"/></svg>Галерея картин</h4>
-              <div class="enc-gallery" id="enc-gallery"></div>
-              <p class="enc-gallery-note">Иллюстрации — авторские стилизации в духе музейной живописи, выполненные векторной графикой специально для этого издания.</p>
-            </section>
-
-            <section class="enc-block" id="enc-cards-block">
-              <h4 class="enc-block-title"><svg aria-hidden="true"><use href="#i-cards"/></svg>Связанные карты колоды</h4>
-              <div class="enc-cards" id="enc-cards"></div>
-            </section>
-
-            <section class="enc-block" id="enc-related-block">
-              <h4 class="enc-block-title"><svg aria-hidden="true"><use href="#i-books"/></svg>Читать дальше</h4>
-              <div class="enc-related" id="enc-related"></div>
-            </section>
-
-            <nav class="enc-pager" aria-label="Переход между статьями">
-              <button class="btn btn-ghost enc-pager-btn prev" id="enc-prev" type="button">
-                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
-                <span class="enc-pager-txt"><small>Предыдущая статья</small><b id="enc-prev-title">—</b></span>
-              </button>
-              <button class="btn btn-ghost enc-pager-btn next" id="enc-next" type="button">
-                <span class="enc-pager-txt"><small>Следующая статья</small><b id="enc-next-title">—</b></span>
-                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
-              </button>
-            </nav>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="enc-showcase reveal" style="--d:.2s">
-      <div class="enc-showcase-head">
-        <h3><svg aria-hidden="true"><use href="#i-temple"/></svg>Витрина издания</h3>
-        <p>Ключевые сюжеты, вокруг которых построена колода: от призвания варягов до Февраля 1917 года.</p>
-      </div>
-      <div class="enc-showcase-grid" id="enc-showcase-grid"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ЭПОХИ ================= -->
-<section class="section" id="epochs">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал IV • Экспозиция</span>
-      <h2>Охваченные эпохи (862–1917)</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Колода проведена через четыре зала русской истории — от дружинной Руси до империи, встретившей XX век.</p>
-    </div>
-    <div class="epochs-grid">
-      <article class="frame epoch-card ep1 reveal" style="--d:.05s">
-        <div class="e-head"><span class="e-num">I</span><span class="e-years">IX–XII вв.</span></div>
-        <h3>Древняя Русь (IX–XII вв.)</h3>
-        <p>От призвания варягов и пути «из варяг в греки» — к Крещению Руси, «Русской Правде» и расцвету Киева при Ярославе Мудром и Владимире Мономахе.</p>
-        <div class="e-chips"><span class="chip"><b>862</b>Рюрик</span><span class="chip"><b>988</b>Крещение</span><span class="chip"><b>1113</b>Мономах</span></div>
-        <button class="btn btn-ghost btn-sm epoch-open" data-era="rus" type="button"><svg aria-hidden="true"><use href="#i-books"/></svg>Читать в энциклопедии</button>
-      </article>
-      <article class="frame epoch-card ep2 reveal" style="--d:.15s">
-        <div class="e-head"><span class="e-num">II</span><span class="e-years">XIII–XVI вв.</span></div>
-        <h3>Раздробленность и возвышение Москвы (XIII–XVI вв.)</h3>
-        <p>Удельная Русь проходит через ордынское владычество, победы Невского и Донского, стояние на Угре — и объединяется вокруг Москвы, венчая Ивана IV на царство.</p>
-        <div class="e-chips"><span class="chip"><b>1242</b>Невский</span><span class="chip"><b>1380</b>Куликово поле</span><span class="chip"><b>1480</b>Угра</span><span class="chip"><b>1547</b>Царство</span></div>
-        <button class="btn btn-ghost btn-sm epoch-open" data-era="moscow" type="button"><svg aria-hidden="true"><use href="#i-books"/></svg>Читать в энциклопедии</button>
-      </article>
-      <article class="frame epoch-card ep3 reveal" style="--d:.25s">
-        <div class="e-head"><span class="e-num">III</span><span class="e-years">XVII–XVIII вв.</span></div>
-        <h3>Смута и становление Империи (XVII–XVIII вв.)</h3>
-        <p>Смутное время и ополчение Минина и Пожарского, избрание Романовых, петровские реформы и северная виктория — Россия провозглашается империей.</p>
-        <div class="e-chips"><span class="chip"><b>1612</b>Ополчение</span><span class="chip"><b>1613</b>Романовы</span><span class="chip"><b>1721</b>Империя</span></div>
-        <button class="btn btn-ghost btn-sm epoch-open" data-era="smuta" type="button"><svg aria-hidden="true"><use href="#i-books"/></svg>Читать в энциклопедии</button>
-      </article>
-      <article class="frame epoch-card ep4 reveal" style="--d:.35s">
-        <div class="e-head"><span class="e-num">IV</span><span class="e-years">XIX – нач. XX в.</span></div>
-        <h3>Российская империя в XIX – начале XX века</h3>
-        <p>Век великих потрясений: Отечественная война 1812 года, отмена крепостного права и Великие реформы, индустриальный рывок — и Первая мировая, приведшая к 1917 году.</p>
-        <div class="e-chips"><span class="chip"><b>1812</b>Наполеон</span><span class="chip"><b>1861</b>Свобода</span><span class="chip"><b>1914</b>Война</span><span class="chip"><b>1917</b>Революция</span></div>
-        <button class="btn btn-ghost btn-sm epoch-open" data-era="empire" type="button"><svg aria-hidden="true"><use href="#i-books"/></svg>Читать в энциклопедии</button>
-      </article>
     </div>
   </div>
 </section>
 
 <!-- ================= ХРОНОЛОГИЧЕСКАЯ ЛЕНТА ================= -->
-<section class="section" id="chronicle">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал V • Летопись веков</span>
-      <h2>Хронологическая лента (862–1917 гг.)</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Выберите эпоху на линейке веков — и откроется её летопись: суть эпохи, ключевые правители и важные вехи.</p>
+<section class="section" id="timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-over">Зал IV • Летопись веков</span>
+      <h2 class="section-title">Хронологическая лента (862–1917)</h2>
+      <svg class="section-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+      <p class="section-lead">Нажмите на веху — откроется подробность события и связанная карта колоды.</p>
     </div>
-    <div class="frame chronicle-panel reveal" style="--d:.1s">
-      <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <div class="era-tabs" id="era-tabs" role="tablist" aria-label="Эпохи хронологической ленты"></div>
-      <div class="era-ruler">
-        <div class="ruler-track" id="ruler-track"><div class="ruler-marker" id="ruler-marker"></div></div>
-        <div class="ruler-ticks" id="ruler-ticks"></div>
-      </div>
-      <div class="era-detail" id="era-detail" role="tabpanel" aria-live="polite">
-        <div class="era-detail-head">
-          <span class="era-big-num" id="era-num">I</span>
-          <div class="era-head-txt">
-            <h3 id="era-title">Древняя Русь и раздробленность</h3>
-            <div class="era-head-meta"><span class="era-years-pill" id="era-years">862–1240 гг.</span><span class="era-step" id="era-step">Эпоха I из IV</span></div>
-          </div>
-          <div class="era-nav">
-            <button class="btn btn-ghost btn-sm prev" id="era-prev" type="button" aria-label="Предыдущая эпоха"><svg aria-hidden="true"><use href="#i-chevron"/></svg>Назад</button>
-            <button class="btn btn-ghost btn-sm" id="era-next" type="button" aria-label="Следующая эпоха">Вперёд<svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-          </div>
-        </div>
-        <div class="era-cols">
-          <div class="era-left"><h4>Суть эпохи</h4><ul class="era-processes" id="era-processes"></ul><h4>Ключевые правители</h4><div class="era-rulers" id="era-rulers"></div></div>
-          <div class="era-right"><h4>Важные вехи</h4><ol class="era-milestones" id="era-milestones"></ol></div>
-        </div>
-      </div>
+
+    <div class="panel timeline-panel">
+      <svg class="panel-corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
+
+      <div class="timeline-ruler" id="timeline-ruler" aria-hidden="true"></div>
+      <div class="timeline-scale" id="timeline-scale" role="list" aria-label="Вехи русской истории"></div>
+      <div class="timeline-detail" id="timeline-detail" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<!-- ================= КАТАЛОГ 32 КАРТ ================= -->
+<!-- ================= КАТАЛОГ ================= -->
 <section class="section" id="catalog">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал VI • Картотека</span>
-      <h2>Каталог всех 32 карт</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Режим подготовки: у терминов показаны 2 критерия оценивания, у причин и последствий — 3 ключевых фактора. Фильтруйте по стопкам, скрывайте ответы для самопроверки.</p>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-over">Зал V • Картотека</span>
+      <h2 class="section-title">Каталог всех 32 карт</h2>
+      <svg class="section-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+      <p class="section-lead">Режим подготовки: ищите по вопросам и ответам, фильтруйте по стопкам и эпохам, скрывайте ответы для самопроверки.</p>
     </div>
-    <div class="frame cat-panel-full reveal" style="--d:.1s">
-      <svg class="corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
-      <svg class="corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
-      <div class="cat-toolbar">
-        <label class="cat-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" id="cat-search" placeholder="Поиск по вопросам, ответам и критериям…" aria-label="Поиск по каталогу" autocomplete="off"></label>
-        <div class="cat-chips" id="cat-chips" role="group" aria-label="Фильтр по категориям"></div>
-        <label class="switch"><input type="checkbox" id="answers-toggle" checked><span class="sw-track"><span class="sw-thumb"></span></span>Показывать ответы</label>
-        <span class="cat-count" id="cat-count">Показано: <b>32</b> из 32</span>
+
+    <div class="panel catalog-panel">
+      <svg class="panel-corner c-tl" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-tr" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-br" aria-hidden="true"><use href="#o-corner"/></svg>
+      <svg class="panel-corner c-bl" aria-hidden="true"><use href="#o-corner"/></svg>
+
+      <div class="catalog-toolbar">
+        <label class="catalog-search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="text" id="catalog-search" placeholder="Поиск по вопросам, ответам и пояснениям…" aria-label="Поиск по каталогу" autocomplete="off">
+          <button class="search-clear" id="catalog-search-clear" type="button" aria-label="Очистить поиск" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </label>
+        <div class="catalog-filters" id="catalog-filters" role="group" aria-label="Фильтр по категориям"></div>
+        <label class="switch">
+          <input type="checkbox" id="catalog-answers" checked>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          Показывать ответы
+        </label>
+        <span class="catalog-count" id="catalog-count">Показано: <b>32</b> из 32</span>
+        <button class="btn btn-ghost btn-sm" id="catalog-reset" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Сбросить</button>
       </div>
-      <div class="cat-scroll">
-        <div class="cat-grid" id="cat-grid"></div>
-        <div class="cat-empty hidden" id="cat-empty"><p>Ничего не найдено — измените запрос или выберите другую стопку.</p><button class="btn btn-ghost btn-sm" id="cat-reset" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Сбросить фильтры</button></div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <div class="catalog-empty" id="catalog-empty" hidden>
+        <p>Ничего не найдено — измените запрос или снимите фильтры.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= ПЕЧАТЬ ================= -->
+<!-- ================= PRINT & PLAY ================= -->
 <section class="section" id="print">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="sec-over">Зал VII • Печатная мастерская</span>
-      <h2>Настольная версия (Print &amp; Play)</h2>
-      <svg class="sec-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
-      <p class="sec-lead">Распечатайте колоду и играйте вживую, а телефон включите в режиме «Компаньон для живых карт»: он ведёт счёт, таймер, критерии и летопись.</p>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-over">Зал VI • Печатная мастерская</span>
+      <h2 class="section-title">Настольная версия (Print &amp; Play)</h2>
+      <svg class="section-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+      <p class="section-lead">Распечатайте саму колоду, памятку, вкладыш и развёртку коробки. QR-код ведёт на онлайн-версию — телефон станет компаньоном живой колоды.</p>
     </div>
-    <div class="print-grid">
-      <div class="steps reveal" style="--d:.1s">
-        <div class="step"><span class="s-num">1</span><div><h4>Выберите бумагу</h4><p>Матовая плотная бумага <b>200–250 г/м²</b> — карточки держат форму и не просвечивают. Глянец бликует и выдаёт ответы на просвет.</p></div></div>
-        <div class="step"><span class="s-num">2</span><div><h4>Настройте печать</h4><p>Формат <b>А4</b>, масштаб <b>100%</b>. На каждом из 4 листов — 8 карточек в сетке <b>4×2</b>: один лист = одна стопка со своей ценой и критериями. Номера №1–№32 напечатаны в углу.</p></div></div>
-        <div class="step"><span class="s-num">3</span><div><h4>Разложите карты правильно</h4><p>Карты лежат <b>вопросом вверх</b>: карту тянет и зачитывает вслух <b>соперник</b>, чтобы отвечающий не увидел ответ на обороте. На ответ — 30 секунд.</p></div></div>
-        <div class="step"><span class="s-num">4</span><div><h4>Включите компаньона</h4><p>На стартовом экране выберите <b>«Компаньон для живых карт»</b>. Соперник нажимает номер вытянутой карты на телефоне — запускается таймер, а по кнопке «Показать ответ и критерии» открываются эталон и справка.</p></div></div>
+
+    <div class="print-layout">
+      <div class="print-steps">
+        <div class="print-step"><span class="print-step-num">1</span><div><h3>Бумага и масштаб</h3><p>Матовая бумага <b>200–250 г/м²</b>, формат <b>А4</b>, масштаб <b>100%</b> — без «вписать в страницу». Глянец бликует и выдаёт ответы на просвет.</p></div></div>
+        <div class="print-step"><span class="print-step-num">2</span><div><h3>Колода: 32 карты на 4 листах</h3><p>По <b>8 карт на лист</b> в сетке <b>4×2</b>: один лист — одна стопка. Тонкие пунктирные линии отреза, угловые метки и номер карты в углу.</p></div></div>
+        <div class="print-step"><span class="print-step-num">3</span><div><h3>Вкладыш 65×92 мм и коробка 68×95×15 мм</h3><p>Вкладыш кладётся поверх карт, развёртка сгибается по пунктиру и склеивается по серому клапану.</p></div></div>
+        <div class="print-step"><span class="print-step-num">4</span><div><h3>Правило чтения</h3><p>Карты лежат <b>вопросом вверх</b>. Карту тянет и зачитывает <b>соперник</b>; ответы и тезисы он читает с телефона-компаньона или с листа «Ключ ответов».</p></div></div>
+
+        <div class="print-buttons">
+          <button class="btn btn-primary" id="btn-print-deck" type="button">🖨️ Распечатать все 32 карточки (листы А4)</button>
+          <button class="btn btn-ghost" id="btn-print-rules" type="button"><svg aria-hidden="true"><use href="#i-printer"/></svg>Печать памятки правил</button>
+          <button class="btn btn-ghost" id="btn-print-insert" type="button"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Печать вкладыша 65×92 мм</button>
+          <button class="btn btn-ghost" id="btn-print-box" type="button"><svg aria-hidden="true"><use href="#i-grid"/></svg>Печать развёртки 68×95×15 мм</button>
+        </div>
       </div>
-      <div class="print-side reveal" style="--d:.2s">
-        <div class="a4" aria-hidden="true">
-          <div class="a4-head">Лист 4 • Колода IV — Причины</div>
-          <div class="a4-grid">
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
-            <div class="a4-cell"><i class="w45"></i><i class="w80"></i><div class="a4-fold"></div><i class="ans w60"></i><i class="w80"></i><i class="w60"></i></div>
+
+      <div class="print-previews">
+        <figure class="preview-card">
+          <div class="preview-sheet preview-deck">
+            <span class="preview-head">Колода • 8 карт на лист • сетка 4×2</span>
+            <div class="preview-deck-grid">
+              <span class="preview-deck-cell"><b>№1</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№2</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№3</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№4</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№5</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№6</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№7</b><i class="w70"></i><i></i><i class="w50"></i></span>
+              <span class="preview-deck-cell"><b>№8</b><i class="w70"></i><i></i><i class="w50"></i></span>
+            </div>
           </div>
-        </div>
-        <p class="a4-cap">Макет листа А4 • 8 карточек • сетка 4×2</p>
-        <div class="print-btns">
-          <button class="btn btn-primary" id="btn-print-rules" type="button"><svg aria-hidden="true"><use href="#i-printer"/></svg>Распечатать памятку с правилами</button>
-          <button class="btn btn-ghost" id="btn-print-deck" type="button"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Распечатать колоду (32 карты)</button>
-        </div>
-        <p class="print-note">Печать откроет системное окно. Памятка — 2 страницы, колода — 4 листа А4, статья энциклопедии — 1–2 страницы.</p>
+          <figcaption>4 листа А4 + лист «Ключ ответов»</figcaption>
+        </figure>
+
+        <figure class="preview-card">
+          <div class="preview-sheet preview-insert">
+            <span class="preview-head">Вкладыш • 65×92 мм</span>
+            <span class="preview-line w80"></span>
+            <span class="preview-line w60"></span>
+            <span class="preview-line w80"></span>
+            <div class="preview-qr"><div id="insert-qr" class="qr-box"></div></div>
+            <span class="preview-line w45"></span>
+          </div>
+          <figcaption>Вкладыш в коробку с QR-кодом</figcaption>
+        </figure>
+
+        <figure class="preview-card">
+          <div class="preview-sheet preview-box">
+            <span class="preview-head">Развёртка • 68×95×15 мм</span>
+            <div class="preview-net">
+              <span class="net-cell net-top"></span>
+              <span class="net-cell net-left"></span>
+              <span class="net-cell net-face"><div id="box-qr" class="qr-box qr-box-sm"></div></span>
+              <span class="net-cell net-right"></span>
+              <span class="net-cell net-bottom"></span>
+            </div>
+          </div>
+          <figcaption>Развёртка коробки с клапанами</figcaption>
+        </figure>
       </div>
     </div>
   </div>
 </section>
+
 </main>
 
-<style>
-  .museum-footer {
-    margin-top: 60px;
-    padding: 50px 20px 30px;
-    background: linear-gradient(180deg, rgba(22, 24, 29, 0.4) 0%, #0e1014 100%);
-    border-top: 1px solid rgba(201, 168, 106, 0.35);
-    color: #c7c4bc;
-    font-family: 'Montserrat', sans-serif;
-  }
-  .mf-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 35px;
-    padding-bottom: 35px;
-    border-bottom: 1px solid rgba(201, 168, 106, 0.15);
-  }
-  .mf-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: #c9a86a;
-    margin: 0 0 14px;
-    letter-spacing: 0.5px;
-  }
-  .mf-clock-box {
-    background: rgba(30, 33, 41, 0.75);
-    border: 1px solid rgba(201, 168, 106, 0.3);
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin-top: 12px;
-  }
-  .mf-time {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #f0ede6;
-    line-height: 1.1;
-  }
-  .mf-date {
-    font-size: 0.85rem;
-    color: #c9a86a;
-    margin-top: 4px;
-    text-transform: capitalize;
-  }
-  .mf-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .mf-links li {
-    margin-bottom: 10px;
-  }
-  .mf-links a {
-    color: #d8d4cc;
-    text-decoration: none;
-    font-size: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: color 0.2s, transform 0.2s;
-  }
-  .mf-links a:hover {
-    color: #c9a86a;
-    transform: translateX(4px);
-  }
-  .mf-contact-item {
-    font-size: 0.9rem;
-    margin-bottom: 10px;
-    line-height: 1.5;
-  }
-  .mf-contact-item span {
-    color: #c9a86a;
-    font-weight: 600;
-  }
-  .mf-bottom {
-    max-width: 1100px;
-    margin: 22px auto 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 0.82rem;
-    color: #7c7972;
-  }
-</style>
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-grid">
 
-<footer class="museum-footer" id="contacts">
-  <div class="mf-container">
-    <!-- Колонка 1: О проекте и живые часы -->
-    <div>
-      <h4 class="mf-title">Русь — Империя: карточная дуэль</h4>
-      <p style="font-size: 0.88rem; line-height: 1.6; margin: 0;">
-        Образовательная настольная и цифровая игра-викторина по истории Отечества с древнейших времён до 1917 года.
-      </p>
-      <div class="mf-clock-box">
-        <div class="mf-time" id="live-clock">--:--:--</div>
-        <div class="mf-date" id="live-date">Загрузка даты...</div>
+      <div class="footer-col">
+        <h4 class="footer-col-title"><svg aria-hidden="true"><use href="#i-crown"/></svg>Проект</h4>
+        <div class="footer-brand">
+          <svg class="footer-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+          <div>
+            <b>Русь — Империя</b>
+            <span>карточная дуэль • 862–1917</span>
+          </div>
+        </div>
+        <div class="footer-clock">
+          <svg aria-hidden="true"><use href="#i-clock"/></svg>
+          <div>
+            <b id="footer-time">--:--:--</b>
+            <span id="footer-date">—</span>
+          </div>
+        </div>
+        <p class="footer-note">Учебный проект по истории России. Формулировки — по школьной программе 862–1917 гг. Все баллы в игре — целые числа.</p>
       </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title"><svg aria-hidden="true"><use href="#i-books"/></svg>Исторические архивы</h4>
+        <nav class="footer-archives" aria-label="Исторические архивы">
+          <a href="https://www.prlib.ru/" target="_blank" rel="noopener noreferrer">Президентская библиотека<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://rusneb.ru/" target="_blank" rel="noopener noreferrer">Национальная электронная библиотека<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://shm.ru/" target="_blank" rel="noopener noreferrer">Государственный исторический музей<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a href="https://rusarchives.ru/" target="_blank" rel="noopener noreferrer">Архивы России<svg aria-hidden="true"><use href="#i-external"/></svg></a>
+        </nav>
+      </div>
+
+      <div class="footer-col footer-col-people">
+  <h4 class="footer-col-title"><svg aria-hidden="true"><use href="#i-users"/></svg>Создатели и контакты</h4>
+  <ul class="creators-list">
+    <li class="creator-row">
+      <span class="creator-role">Создатели проекта</span>
+      <span class="creator-name"><em>Лебедева Вероника,Романюк Виктория, Морозов Александр</em></span>
+    </li>
+  </ul>
+  <a class="footer-mail" href="mailto:твой-адрес@mail.ru"><svg aria-hidden="true"><use href="#i-mail"/></svg>aleksmorozov007@gmail.com</a>
+</div>
+
+
     </div>
 
-    <!-- Колонка 2: Полезные исторические ресурсы -->
-    <div>
-      <h4 class="mf-title">Архивы и материалы для изучения</h4>
-      <ul class="mf-links">
-        <li><a href="https://histrf.ru" target="_blank" rel="noopener">✦ История.РФ — федеральный портал</a></li>
-        <li><a href="https://arzamas.academy" target="_blank" rel="noopener">✦ Arzamas — лекции и курсы по истории</a></li>
-        <li><a href="https://prlib.ru" target="_blank" rel="noopener">✦ Президентская библиотека — архив документов</a></li>
-        <li><a href="https://shm.ru" target="_blank" rel="noopener">✦ Государственный исторический музей</a></li>
-      </ul>
-    </div>
-
-    <!-- Колонка 3: Контакты и обратная связь -->
-    <div>
-      <h4 class="mf-title">Создатели и контакты</h4>
-      <div class="mf-contact-item"><span>Авторы проекта:</span> Александр / Виктория / Вероника </div>
-      <div class="mf-contact-item"><span>Telegram для связи:</span> <a href="https://t.me" target="_blank" rel="noopener" style="color:#f0ede6; text-decoration:underline;">---</a></div>
-      <div class="mf-contact-item"><span>Почта:</span> <a href="aleksmorozov007@gmail.com" style="color:#f0ede6; text-decoration:underline;">aleksmorozov007@gmail.com</a></div>
-      <p style="font-size: 0.8rem; color: #8c8982; margin-top: 12px;">
-        Нашли неточность или хотите предложить новые карточки для второго издания? Напишите нам!
-      </p>
-    </div>
-  </div>
-
-  <div class="mf-bottom">
-    <div>© 2026 «Русь — Империя: карточная дуэль» (862–1917 гг.)</div>
-    <div>Хронология проверена по историко-культурному стандарту</div>
+    <svg class="footer-fleuron" aria-hidden="true"><use href="#o-fleuron"/></svg>
+    <p class="footer-line">Играйте, спорьте, читайте — история оживает за столом.</p>
   </div>
 </footer>
 
-<script>
-(function() {
-  function updateClock() {
-    var now = new Date();
-    var timeEl = document.getElementById('live-clock');
-    var dateEl = document.getElementById('live-date');
-    if (timeEl) {
-      timeEl.textContent = now.toLocaleTimeString('ru-RU');
-    }
-    if (dateEl) {
-      dateEl.textContent = now.toLocaleDateString('ru-RU', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-    }
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
-})();
-</script>
+<!-- ================= МОДАЛ: ПОБЕДА ================= -->
+<div class="modal" id="modal-victory" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+  <div class="modal-backdrop" data-close="modal-victory"></div>
+  <canvas class="confetti" id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="modal-dialog modal-wide">
+    <button class="modal-close" type="button" data-close="modal-victory" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <svg class="modal-crown" aria-hidden="true"><use href="#i-crown"/></svg>
+    <span class="modal-over" id="victory-over">Победа в дуэли</span>
+    <h3 class="modal-title" id="victory-title">Игрок 1</h3>
+    <p class="modal-sub" id="victory-sub"></p>
 
-</div>
-
-<!-- ================= МОДАЛ ПОБЕДЫ ================= -->
-<div class="modal hidden" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="vm-title">
-  <div class="m-backdrop" id="vm-backdrop"></div>
-  <canvas id="confetti" aria-hidden="true"></canvas>
-  <div class="frame m-dialog" id="vm-dialog">
-    <button class="m-close" id="vm-close" type="button" aria-label="Закрыть окно победы"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    <svg class="vm-crown" aria-hidden="true"><use href="#i-crown"/></svg>
-    <p class="vm-over" id="vm-overline">Победа в дуэли</p>
-    <h3 class="vm-title" id="vm-title">Игрок 1</h3>
-    <p class="vm-sub" id="vm-sub"></p>
-    <div class="vm-gramoty hidden" id="vm-gramoty"><h4><svg aria-hidden="true"><use href="#i-seal"/></svg>Проверка тайных грамот</h4><div id="vm-gramoty-list"></div></div>
-    <div class="vm-rank" id="vm-rank">
-      <div class="rank-seal"><svg aria-hidden="true"><use href="#i-crown"/></svg></div>
-      <div><span class="rank-over" id="rank-over">Чин победителя</span><b class="rank-title" id="rank-title">Канцлер Российской империи</b><span class="rank-cls" id="rank-cls">I класс Табели о рангах</span><p class="rank-desc" id="rank-desc"></p></div>
+    <div class="victory-charters" id="victory-charters" hidden>
+      <h4><svg aria-hidden="true"><use href="#i-seal"/></svg>Проверка тайных грамот (+3 балла)</h4>
+      <div id="victory-charters-list"></div>
     </div>
-    <div class="decree-zone hidden" id="decree-zone">
-      <button class="btn btn-ghost" id="btn-decree" type="button"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Зачитать Царский указ</button>
-      <div class="decree-box hidden" id="decree-box">
-        <div class="db-head"><div class="db-seal"><svg aria-hidden="true"><use href="#i-crown"/></svg></div><span class="db-type type-trial" id="db-type">Испытание</span></div>
-        <p class="db-title" id="db-title"></p><p class="db-text" id="db-text"></p>
-        <button class="btn btn-parch btn-sm db-reroll" id="btn-decree-reroll" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Вытянуть другой указ</button>
+
+    <div class="victory-rank" id="victory-rank">
+      <div class="rank-seal"><svg aria-hidden="true"><use href="#i-crown"/></svg></div>
+      <div>
+        <span class="rank-over" id="rank-over">Чин победителя</span>
+        <b class="rank-title" id="rank-title"></b>
+        <span class="rank-class" id="rank-class"></span>
+        <p class="rank-desc" id="rank-desc"></p>
       </div>
     </div>
-    <div class="mistakes" id="mistakes-wrap">
-      <button class="mistakes-toggle" id="mistakes-toggle" type="button" aria-expanded="false"><span id="mistakes-label">Работа над ошибками (0)</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+
+    <div class="decree-zone" id="decree-zone" hidden>
+      <button class="btn btn-ghost" id="btn-decree" type="button"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Зачитать Царский указ</button>
+      <div class="decree-box" id="decree-box" hidden>
+        <div class="decree-head">
+          <span class="decree-seal"><svg aria-hidden="true"><use href="#i-crown"/></svg></span>
+          <span class="decree-type" id="decree-type">Испытание</span>
+        </div>
+        <b class="decree-title" id="decree-title"></b>
+        <p class="decree-text" id="decree-text"></p>
+        <button class="btn btn-parch btn-sm" id="btn-decree-again" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Вытянуть другой указ</button>
+      </div>
+    </div>
+
+    <div class="mistakes" id="mistakes">
+      <button class="mistakes-toggle" id="mistakes-toggle" type="button" aria-expanded="false" aria-controls="mistakes-list">
+        <span id="mistakes-label">Работа над ошибками (0)</span>
+        <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
       <div class="mistakes-list" id="mistakes-list"></div>
     </div>
-    <div id="vm-stats"></div>
-    <div class="vm-btns">
-      <button class="btn btn-primary" id="vm-rematch" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Реванш</button>
-      <button class="btn btn-ghost" id="vm-setup" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg>К настройкам</button>
+
+    <div class="victory-stats" id="victory-stats"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-rematch" type="button"><svg aria-hidden="true"><use href="#i-restart"/></svg>Реванш</button>
+      <button class="btn btn-ghost" id="btn-to-setup" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg>К настройкам</button>
     </div>
   </div>
 </div>
 
-<!-- ================= МОДАЛ ТАЙНОЙ ГРАМОТЫ ================= -->
-<div class="modal hidden" id="gramota-modal" role="dialog" aria-modal="true" aria-labelledby="gr-title">
-  <div class="m-backdrop" id="gr-backdrop"></div>
-  <div class="frame m-dialog gr-dialog" id="gr-dialog">
-    <button class="m-close" id="gr-close" type="button" aria-label="Скрыть грамоту"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    <span class="gr-warn"><svg aria-hidden="true"><use href="#i-lock"/></svg>Тайно: не показывайте соперникам</span>
-    <div class="gr-seal"><svg aria-hidden="true"><use href="#i-seal"/></svg></div>
-    <p class="gr-owner" id="gr-owner">Игрок 1</p>
-    <h3 class="gr-title" id="gr-title">Летописец</h3>
-    <p class="gr-desc" id="gr-desc"></p>
-    <div class="gr-progress"><b>Текущий прогресс</b><span id="gr-progress"></span></div>
-    <div class="gr-status pending" id="gr-status"><svg aria-hidden="true"><use href="#i-hourglass"/></svg><span id="gr-status-text">В процессе</span></div>
-    <p class="gr-bonus">Выполнение грамоты принесёт <b>+3 бонусных балла</b> в финале партии.</p>
-    <button class="btn btn-primary" id="gr-hide" type="button"><svg aria-hidden="true"><use href="#i-lock"/></svg>Скрыть грамоту</button>
-  </div>
-</div>
-
-<!-- ================= МОДАЛ СТАТИСТИКИ ================= -->
-<div class="modal hidden" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-title">
-  <div class="m-backdrop" id="stats-backdrop"></div>
-  <div class="frame m-dialog stats-dialog" id="stats-dialog">
-    <button class="m-close" id="stats-close" type="button" aria-label="Закрыть статистику"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    <svg class="vm-crown" aria-hidden="true"><use href="#i-chart"/></svg>
-    <p class="vm-over">Летопись партии</p>
-    <h3 class="stats-title" id="stats-title">Статистика партии</h3>
-    <p class="stats-sub" id="stats-sub"></p>
-    <div id="stats-table"></div>
-    <p class="stats-note">Чины присваиваются по точности ответов и раскрытым критериям. Таблица обновляется после каждой карты.</p>
-    <div class="vm-btns"><button class="btn btn-primary" id="btn-stats-continue" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg>Продолжить партию</button></div>
-  </div>
-</div>
-
-<!-- ================= МОДАЛ ИЛЛЮСТРАЦИИ ================= -->
-<div class="modal hidden" id="art-modal" role="dialog" aria-modal="true" aria-labelledby="art-title">
-  <div class="m-backdrop" id="art-backdrop"></div>
-  <div class="frame art-dialog" id="art-dialog">
-    <button class="m-close" id="art-close" type="button" aria-label="Закрыть иллюстрацию"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="art-stage" id="art-stage" role="img" aria-label="Иллюстрация крупным планом"></div>
-    <h3 class="art-title" id="art-title"></h3>
-    <p class="art-caption" id="art-caption"></p>
-    <div class="vm-btns">
-      <button class="btn btn-ghost btn-sm" id="art-prev" type="button"><svg aria-hidden="true"><use href="#i-chevron"/></svg>Предыдущая</button>
-      <button class="btn btn-ghost btn-sm" id="art-next" type="button">Следующая<svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+<!-- ================= МОДАЛ: СТАТИСТИКА ================= -->
+<div class="modal" id="modal-stats" role="dialog" aria-modal="true" aria-labelledby="stats-title" hidden>
+  <div class="modal-backdrop" data-close="modal-stats"></div>
+  <div class="modal-dialog modal-wide">
+    <button class="modal-close" type="button" data-close="modal-stats" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <svg class="modal-crown" aria-hidden="true"><use href="#i-chart"/></svg>
+    <span class="modal-over">Летопись партии</span>
+    <h3 class="modal-title modal-title-sm" id="stats-title">Статистика точности</h3>
+    <p class="modal-sub" id="stats-sub"></p>
+    <div class="stats-holder" id="stats-holder"></div>
+    <p class="modal-note">Точность считается по засчитанным ответам, тезисы — по раскрытым пунктам оценивания.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" data-close="modal-stats"><svg aria-hidden="true"><use href="#i-play"/></svg>Продолжить партию</button>
     </div>
   </div>
 </div>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<!-- ================= МОДАЛ: БИТВА ЭПОХ ================= -->
+<div class="modal" id="modal-era-battle" role="dialog" aria-modal="true" aria-labelledby="battle-title" hidden>
+  <div class="modal-backdrop" data-close="modal-era-battle"></div>
+  <div class="modal-dialog">
+    <button class="modal-close" type="button" data-close="modal-era-battle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <svg class="modal-crown" aria-hidden="true"><use href="#i-hourglass"/></svg>
+    <span class="modal-over">Мини-игра</span>
+    <h3 class="modal-title modal-title-sm" id="battle-title">Битва эпох: что было раньше?</h3>
+    <p class="modal-sub">Выберите событие, которое произошло раньше. Серия верных ответов растёт — ошибка обнуляет её.</p>
 
-<!-- ================= ПЕЧАТНЫЕ МАКЕТЫ ================= -->
-<div id="print-rules" class="print-block">
-  <div class="pr-head"><h1>Русь — Империя: карточная дуэль</h1><p>Памятка игрока • Кодекс дуэли • 862–1917 гг.</p></div>
-  <h2>Два режима игры</h2>
-  <p><b>Онлайн-игра (без карт)</b> — колода виртуальная, приложение само тянет карты. <b>Компаньон для живых карт</b> — играем бумажной колодой: соперник держит телефон, нажимает номер вытянутой карты (№1–№32), запускается таймер, а по кнопке «Показать ответ и критерии» открываются эталон, критерии и историческая справка. Все механики в обоих режимах одинаковы.</p>
-  <h2>I. Подготовка и ход дуэли</h2>
-  <p>В партии участвуют 2–4 игрока или команды. В настольной версии 32 карты лежат в 4 стопках вопросом вверх: чтобы отвечающий не увидел ответ на обороте, карту всегда тянет и зачитывает вслух соперник (на ответ даётся 30 секунд). Цель игры — первым набрать 20 баллов (12 в блице или 30 в марафоне).</p>
-  <h2>II. Цена вопроса и критерии</h2>
-  <table class="pr-table">
-    <tr><th>Стопка</th><th>Максимум</th><th>Кнопки оценки и критерии</th></tr>
-    <tr><td>I. Даты (№1–8)</td><td>1 балл</td><td>«Неверно (0)» и «Точно (+1 балл)».</td></tr>
-    <tr><td>II. Личности (№9–16)</td><td>1 балл</td><td>«Неверно (0)» и «Точно (+1 балл)».</td></tr>
-    <tr><td>III. Термины (№17–24)</td><td>2 балла</td><td>«Неверно (0)», «Частично: 1 тезис (+1 балл)», «Полный ответ: 2 тезиса (+2 балла)».</td></tr>
-    <tr><td>IV. Причины (№25–32)</td><td>3 балла</td><td>«Неверно (0)», «1 тезис (+1 балл)», «2 тезиса (+2 балла)», «Полный ответ: все 3 тезиса (+3 балла)».</td></tr>
-  </table>
-  <p>За 3 полных ответа подряд — +1 бонусный балл («Полководческая серия»), за риск в «Вызове судьбы» — +0,5 балла.</p>
-  <h2>III. Подсказка, Вето и Перехват</h2>
-  <p>До ответа можно взять «Подсказку эпохи», но награда за карту снизится на 1 балл (для однобалльных карт — до 0,5; частичный ответ при подсказке даёт 0). Раз в 4 своих хода доступно «Думское право вето» — сброс сложной карты без штрафа. Если игрок ошибся или не уложился в таймер, соперник может нажать «Перехват» и забрать баллы себе.</p>
-  <h2>IV. Ставка на блеф («Не верю!»)</h2>
-  <p>До того как откроется ответ, любой соперник может крикнуть «Не верю!». Если отвечающий ошибся — усомнившийся забирает стоимость карты себе. Но если отвечающий был прав на максимум баллов — он получает двойные баллы, а усомнившийся теряет 1 балл со своего счёта.</p>
-  <h2>V. Дворцовый переворот и Аукцион</h2>
-  <p>Когда лидеру остаётся 4 балла или меньше до победы, он обязан объявить «Дворцовый переворот»: вытянуть карту из IV стопки и раскрыть все 3 тезиса без подсказок. Успех приносит мгновенную победу, провал сбрасывает счёт лидера до уровня ближайшего соперника. На картах IV стопки также доступен «Аукцион знаний» (+1 балл за выполненную ставку на 2 или 3 тезиса; не дотянул — 0 баллов).</p>
-  <h2>VI. Тайные грамоты и Царские указы</h2>
-  <p>В начале дуэли каждый игрок получает скрытую «Тайную грамоту» — выполнение её условия принесёт +3 бонусных балла в финале. Грамоты: «Летописец», «Серый кардинал», «Опричник», «Реформатор». Победитель получает чин по Табели о рангах, а проигравший исполняет выпавший «Царский указ».</p>
-  <h2>VII. Энциклопедия как подготовка</h2>
-  <p>Раздел «Историческая энциклопедия (862–1917)» содержит статьи по четырём эпохам с иллюстрациями, ключевыми фактами, ходом событий, лицами эпохи и связанными картами колоды. Статьи можно распечатать кнопкой «Печать» в читальном зале и раздать участникам перед партией.</p>
-  <p class="pr-foot">Печать колоды: 4 листа А4 • по 8 карточек (сетка 4×2) • матовая бумага 200–250 г/м² • масштаб 100% • номера №1–№32 в углу карты.</p>
+    <div class="battle-score">
+      <span>Верно подряд: <b id="battle-streak">0</b></span>
+      <span>Рекорд: <b id="battle-best">0</b></span>
+      <span>Раунд: <b id="battle-round">1</b></span>
+    </div>
+
+    <div class="battle-cards" id="battle-cards"></div>
+    <p class="battle-result" id="battle-result" aria-live="polite"></p>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-battle-next" type="button" hidden><svg aria-hidden="true"><use href="#i-restart"/></svg>Следующая пара</button>
+      <button class="btn btn-ghost" type="button" data-close="modal-era-battle">Закрыть</button>
+    </div>
+  </div>
 </div>
-<div id="print-deck" class="print-block"></div>
-<div id="print-article" class="print-block"></div>
 
-<noscript><div class="ns-box">Для карточной дуэли и энциклопедии необходим JavaScript — включите его в настройках браузера и обновите страницу.</div></noscript>
+<!-- ================= МОДАЛ: СЕТЕВАЯ ДУЭЛЬ ================= -->
+<div class="modal" id="modal-multiplayer" role="dialog" aria-modal="true" aria-labelledby="mp-title" hidden>
+  <div class="modal-backdrop" data-close="modal-multiplayer"></div>
+  <div class="modal-dialog modal-narrow">
+    <button class="modal-close" type="button" data-close="modal-multiplayer" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <svg class="modal-crown" aria-hidden="true"><use href="#i-globe"/></svg>
+    <span class="modal-badge">Обновление 2.0 • В разработке</span>
+    <h3 class="modal-title modal-title-sm" id="mp-title">Сетевая дуэль</h3>
+    <p class="modal-sub">Скоро можно будет собрать стол из четырёх телефонов: ведущий создаёт партию, остальные сканируют QR-код и подключаются со своими именами. Счёт, таймер и летопись станут общими для всех участников в реальном времени.</p>
+
+    <div class="mp-fact">
+      <span class="mp-fact-cap"><svg aria-hidden="true"><use href="#i-quill"/></svg>А как раньше передавали вести?</span>
+      <p>В Древней Руси срочные новости шли с оказией: берестяные грамоты Новгорода XI–XV веков — короткие деловые записки, которые передавали с попутчиками за дни и недели. Настоящую скорость дала <b>ямская гоньба</b>, оформившаяся при Орде и развитая в Московском государстве: цепочка ямов со сменными лошадьми позволяла гонцу проходить сотни вёрст в сутки, а «подорожная» грамота давала право менять коней на станциях.</p>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" data-close="modal-multiplayer">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= СКРЫТЫЕ ОБЛАСТИ ПЕЧАТИ ================= -->
+<div class="print-area" id="deck-print-area" aria-hidden="true"></div>
+<div class="print-area" id="rules-print-area" aria-hidden="true"></div>
+<div class="print-area" id="box-insert-print-area" aria-hidden="true"></div>
+<div class="print-area" id="box-template-print-area" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript-box">Для карточной дуэли необходим JavaScript — включите его в настройках браузера и обновите страницу.</div>
+</noscript>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
-<!-- ============ ИНТЕРАКТИВНОЕ ОКНО: БИТВА ЭПОХ ============ -->
-<style>
-  /* Парящая кнопка-печать в углу */
-  .eb-fab {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 900;
-    background: linear-gradient(135deg, #262a35 0%, #16181d 100%);
-    color: #c9a86a;
-    border: 2px solid #c9a86a;
-    border-radius: 50px;
-    padding: 12px 20px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(201, 168, 106, 0.25);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
-    animation: ebPulse 3s infinite;
-  }
-  .eb-fab:hover {
-    transform: translateY(-4px) scale(1.04);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 25px rgba(201, 168, 106, 0.55);
-  }
-  @keyframes ebPulse {
-    0%, 100% { box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 10px rgba(201,168,106,0.2); }
-    50% { box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 24px rgba(201,168,106,0.6); }
-  }
-
-  /* Фон модального окна */
-  .eb-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 12, 16, 0.85);
-    backdrop-filter: blur(8px);
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-  .eb-overlay.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  /* Само анимированное окно */
-  .eb-window {
-    background: linear-gradient(180deg, #1e2129 0%, #14161b 100%);
-    border: 2px solid #c9a86a;
-    border-radius: 16px;
-    max-width: 680px;
-    width: 100%;
-    padding: 28px 24px;
-    position: relative;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(201, 168, 106, 0.08);
-    transform: scale(0.85) translateY(30px);
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    text-align: center;
-    color: #f0ede6;
-  }
-  .eb-overlay.open .eb-window {
-    transform: scale(1) translateY(0);
-  }
-
-  .eb-close {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    background: none;
-    border: 1px solid rgba(201, 168, 106, 0.35);
-    color: #c9a86a;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .eb-close:hover { background: #c9a86a; color: #14161b; }
-
-  .eb-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
-    color: #c9a86a;
-    margin: 0 0 6px;
-  }
-  .eb-sub {
-    font-size: 0.88rem;
-    color: #a8a49c;
-    margin-bottom: 18px;
-  }
-  .eb-streak {
-    display: inline-block;
-    background: rgba(201, 168, 106, 0.15);
-    border: 1px solid rgba(201, 168, 106, 0.4);
-    color: #c9a86a;
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-  }
-
-  /* Две карточки дуэли */
-  .eb-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  @media (max-width: 560px) { .eb-cards { grid-template-columns: 1fr; } }
-
-  .eb-card {
-    background: #f4ebd8;
-    color: #241d15;
-    border: 4px double #8c734b;
-    border-radius: 12px;
-    padding: 20px 16px;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 150px;
-    position: relative;
-    overflow: hidden;
-  }
-  .eb-card:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 12px 25px rgba(201, 168, 106, 0.35);
-  }
-  .eb-card-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-  .eb-card-year {
-    margin-top: 10px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #8c2d2d;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: 0.3s ease;
-  }
-  .eb-card.revealed .eb-card-year {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .eb-card.correct {
-    background: #e3f2e6;
-    border-color: #2e6f40;
-    box-shadow: 0 0 25px rgba(46, 111, 64, 0.5);
-  }
-  .eb-card.wrong {
-    background: #f7e1e1;
-    border-color: #9e2a2b;
-    animation: ebShake 0.4s ease;
-  }
-  @keyframes ebShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    75% { transform: translateX(8px); }
-  }
-</style>
-
-<!-- Кнопка с пометкой + золотая полоска прогресса -->
-<div id="gold-scroll-line" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#8c734b,#e0be7d);z-index:10000;transition:width 0.15s ease-out;box-shadow:0 0 10px rgba(201,168,106,0.7);"></div>
-
-<button type="button" class="eb-fab" onclick="openEraBattle()" style="border-radius:16px;padding:10px 18px;text-align:left;">
-  <span style="font-size:22px;">⏳</span>
-  <span style="display:flex;flex-direction:column;line-height:1.2;">
-    <span style="font-size:13px;font-weight:700;color:#c9a86a;">Битва эпох</span>
-    <span style="font-size:10px;font-weight:400;color:#b8b5ad;letter-spacing:0.3px;">Мини-игра: что было раньше?</span>
-  </span>
-</button>
-
-<script>
-(function() {
-  // Плавная смена оттенка фона при прокрутке
-  document.body.style.transition = 'background-color 0.9s ease';
-  var tones = [
-    '#13151a', // 1. Шапка: глубокий ночной
-    '#111a18', // 2. Игровой стол: оттенок старинного сукна
-    '#1a1418', // 3. Кодекс и Энциклопедия: царский бордовый отлив
-    '#15161d', // 4. Хронология и каталог: холодный графит
-    '#0e1014'  // 5. Подвал: глубокий обсидиан
-  ];
-
-  function onScrollAtmosphere() {
-    var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-
-    // Обновляем золотую полоску сверху
-    var line = document.getElementById('gold-scroll-line');
-    if (line) line.style.width = (progress * 100) + '%';
-
-    // Меняем оттенок фона в зависимости от глубины прокрутки
-    var toneIndex = Math.min(Math.floor(progress * tones.length), tones.length - 1);
-    document.body.style.backgroundColor = tones[toneIndex];
-  }
-
-  window.addEventListener('scroll', onScrollAtmosphere, { passive: true });
-  onScrollAtmosphere();
-})();
-</script>
-
-
-<div class="eb-overlay" id="eb-overlay" onclick="if(event.target===this) closeEraBattle()">
-  <div class="eb-window">
-    <button type="button" class="eb-close" onclick="closeEraBattle()">✕</button>
-    <h3 class="eb-title">Что произошло раньше?</h3>
-    <div class="eb-sub">Нажмите на событие, которое случилось раньше в истории России</div>
-    <div class="eb-streak">Серия верных ответов: <span id="eb-streak-val">0</span> 🔥</div>
-    <div class="eb-cards">
-      <div class="eb-card" id="eb-card-0" onclick="pickEraCard(0)">
-        <div class="eb-card-text" id="eb-text-0"></div>
-        <div class="eb-card-year" id="eb-year-0"></div>
-      </div>
-      <div class="eb-card" id="eb-card-1" onclick="pickEraCard(1)">
-        <div class="eb-card-text" id="eb-text-1"></div>
-        <div class="eb-card-year" id="eb-year-1"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  var events = [
-    { year: 862, text: "Призвание варягов и начало княжения Рюрика" },
-    { year: 965, text: "Разгром Хазарского каганата князем Святославом" },
-    { year: 988, text: "Крещение Руси князем Владимиром Святославичем" },
-    { year: 1113, text: "Начало киевского княжения Владимира Мономаха" },
-    { year: 1242, text: "Ледовое побоище на Чудском озере" },
-    { year: 1380, text: "Куликовская битва Дмитрия Донского с Мамаем" },
-    { year: 1480, text: "«Стояние на Угре» и конец ордынского ига" },
-    { year: 1547, text: "Венчание Ивана IV на царство" },
-    { year: 1550, text: "Принятие нового Судебника при Иване Грозном" },
-    { year: 1565, text: "Учреждение опричнины Иваном IV" },
-    { year: 1612, text: "Освобождение Москвы ополчением Минина и Пожарского" },
-    { year: 1613, text: "Избрание Михаила Романова на царство" },
-    { year: 1721, text: "Провозглашение России империей после Северной войны" },
-    { year: 1861, text: "Отмена крепостного права Александром II" },
-    { year: 1914, text: "Вступление Российской империи в Первую мировую войну" }
-  ];
-
-  var pair = [];
-  var locked = false;
-  var streak = 0;
-
-  window.openEraBattle = function() {
-    document.getElementById('eb-overlay').classList.add('open');
-    nextEraPair();
-  };
-
-  window.closeEraBattle = function() {
-    document.getElementById('eb-overlay').classList.remove('open');
-  };
-
-  function nextEraPair() {
-    locked = false;
-    var i1 = Math.floor(Math.random() * events.length);
-    var i2;
-    do { i2 = Math.floor(Math.random() * events.length); } while (i2 === i1);
-    pair = [events[i1], events[i2]];
-
-    for (var i = 0; i < 2; i++) {
-      var c = document.getElementById('eb-card-' + i);
-      c.className = 'eb-card';
-      document.getElementById('eb-text-' + i).textContent = pair[i].text;
-      document.getElementById('eb-year-' + i).textContent = pair[i].year + ' г.';
-    }
-  }
-
-  window.pickEraCard = function(idx) {
-    if (locked) return;
-    locked = true;
-    var other = idx === 0 ? 1 : 0;
-    var isRight = pair[idx].year < pair[other].year;
-
-    document.getElementById('eb-card-0').classList.add('revealed');
-    document.getElementById('eb-card-1').classList.add('revealed');
-
-    if (isRight) {
-      document.getElementById('eb-card-' + idx).classList.add('correct');
-      streak++;
-    } else {
-      document.getElementById('eb-card-' + idx).classList.add('wrong');
-      document.getElementById('eb-card-' + other).classList.add('correct');
-      streak = 0;
-    }
-    document.getElementById('eb-streak-val').textContent = streak;
-
-    setTimeout(nextEraPair, 1400);
-  };
-})();
-</script>
-<!-- ============ ЭФФЕКТ СВЕТА СВЕЧИ И ЗОЛОТЫХ ИСКР ============ -->
-<style>
-  #candle-aura {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 1;
-    background: radial-gradient(circle, rgba(201, 168, 106, 0.11) 0%, rgba(201, 168, 106, 0.03) 45%, transparent 70%);
-    transform: translate(-50%, -50%);
-    transition: opacity 0.4s ease;
-    opacity: 0;
-  }
-  .gold-click-spark {
-    position: fixed;
-    width: 5px;
-    height: 5px;
-    background: #e0be7d;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    box-shadow: 0 0 8px #c9a86a;
-    animation: sparkFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @keyframes sparkFly {
-    0% {
-      opacity: 1;
-      transform: translate(0, 0) scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--tx), var(--ty)) scale(0.2);
-    }
-  }
-</style>
-
-<div id="candle-aura"></div>
-
-<script>
-(function() {
-  var aura = document.getElementById('candle-aura');
-  var mouseX = -500, mouseY = -500;
-  var curX = -500, curY = -500;
-
-  // Плавное следование золотого ореола за курсором
-  window.addEventListener('mousemove', function(e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (aura) aura.style.opacity = '1';
-  }, { passive: true });
-
-  function animateAura() {
-    curX += (mouseX - curX) * 0.12;
-    curY += (mouseY - curY) * 0.12;
-    if (aura) {
-      aura.style.left = curX + 'px';
-      aura.style.top = curY + 'px';
-    }
-    requestAnimationFrame(animateAura);
-  }
-  animateAura();
-
-  // Разлёт золотых искр при каждом клике
-  window.addEventListener('click', function(e) {
-    for (var i = 0; i < 8; i++) {
-      var spark = document.createElement('div');
-      spark.className = 'gold-click-spark';
-      var angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.5;
-      var dist = 25 + Math.random() * 35;
-      spark.style.left = e.clientX + 'px';
-      spark.style.top = e.clientY + 'px';
-      spark.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-      spark.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-      document.body.appendChild(spark);
-      setTimeout(function(el) { el.remove(); }, 650, spark);
-    }
-  }, { passive: true });
-})();
-</script>
-<!-- ============ МОБИЛЬНАЯ АДАПТАЦИЯ И УДОБСТВО ДЛЯ ТЕЛЕФОНОВ ============ -->
-<style>
-  /* Убираем случайное приближение экрана при быстрых нажатиях на кнопки */
-  button, a, .eb-card, .deck-btn {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Нижняя панель навигации (скрыта на ПК, видна только на телефонах) */
-  .mobile-dock {
-    display: none;
-  }
-
-  @media (max-width: 768px) {
-    body {
-      padding-bottom: 72px !important; /* Место под нижнюю панель */
-    }
-
-    /* Приподнимаем кнопку «Битва эпох», чтобы не наезжала на панель */
-    .eb-fab {
-      bottom: 78px !important;
-      right: 14px !important;
-      padding: 8px 14px !important;
-    }
-
-    /* Увеличиваем кнопки номеров карт №1-32 для удобного нажатия пальцем */
-    #companion-grid button, .comp-btn {
-      min-height: 44px;
-      font-size: 15px !important;
-    }
-
-    .mobile-dock {
-      display: flex;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 62px;
-      background: rgba(20, 22, 27, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(201, 168, 106, 0.4);
-      z-index: 9500;
-      justify-content: space-around;
-      align-items: center;
-      padding: 0 6px;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    .md-item {
-      background: none;
-      border: none;
-      color: #b8b5ad;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      flex: 1;
-      height: 100%;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .md-item:active, .md-item.active {
-      color: #c9a86a;
-    }
-
-    .md-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
-  }
-</style>
-
-<nav class="mobile-dock" aria-label="Быстрая навигация на телефоне">
-  <button type="button" class="md-item" onclick="mobileGo('duel')">
-    <span class="md-icon">⚔️</span>
-    <span>Стол</span>
-  </button>
-  <button type="button" class="md-item" onclick="mobileGo('rules')">
-    <span class="md-icon">📜</span>
-    <span>Правила</span>
-  </button>
-  <button type="button" class="md-item" onclick="mobileGo('encyclopedia')">
-    <span class="md-icon">🏛️</span>
-    <span>Эпохи</span>
-  </button>
-  <button type="button" class="md-item" onclick="mobileGo('top')">
-    <span class="md-icon">⬆️</span>
-    <span>Наверх</span>
-  </button>
-</nav>
-
-<script>
-(function() {
-  // Плавный переход по разделам + лёгкая виброотдача на Android
-  window.mobileGo = function(targetId) {
-    if (navigator.vibrate) navigator.vibrate(20);
-    var el = document.getElementById(targetId) || document.querySelector('.' + targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (targetId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  // Защита от засыпания экрана телефона во время игры (Screen Wake Lock)
-  var wakeLock = null;
-  async function keepScreenAwake() {
-    try {
-      if ('wakeLock' in navigator && !wakeLock) {
-        wakeLock = await navigator.wakeLock.request('screen');
-        wakeLock.addEventListener('release', function() { wakeLock = null; });
-      }
-    } catch (e) {}
-  }
-  document.addEventListener('click', keepScreenAwake, { passive: true });
-  document.addEventListener('visibilitychange', function() {
-    if (document.visibilityState === 'visible') keepScreenAwake();
-  });
-})();
-</script>
-<!-- ============ 3 ФИШКИ: АЧИВКИ, QR-ПРИГЛАШЕНИЕ И ВКЛАДЫШ В КОРОБКУ ============ -->
-<style>
-  /* Панель быстрых кнопок в левом нижнем углу */
-  .imp-tools {
-    position: fixed;
-    bottom: 24px;
-    left: 24px;
-    z-index: 900;
-    display: flex;
-    gap: 10px;
-  }
-  @media (max-width: 768px) {
-    .imp-tools {
-      bottom: 78px;
-      left: 14px;
-    }
-  }
-  .imp-btn-pill {
-    background: linear-gradient(135deg, #262a35 0%, #16181d 100%);
-    color: #c9a86a;
-    border: 1px solid rgba(201, 168, 106, 0.6);
-    border-radius: 14px;
-    padding: 10px 14px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.25s, border-color 0.25s;
-  }
-  .imp-btn-pill:hover {
-    transform: translateY(-3px);
-    border-color: #e0be7d;
-  }
-
-  /* Всплывающее уведомление о новой ачивке */
-  .imp-toast {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 10001;
-    background: linear-gradient(135deg, #26221a 0%, #16181d 100%);
-    border: 2px solid #c9a86a;
-    border-radius: 12px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(201, 168, 106, 0.3);
-    transform: translateX(130%);
-    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    max-width: 320px;
-    color: #f0ede6;
-    font-family: 'Montserrat', sans-serif;
-  }
-  .imp-toast.show {
-    transform: translateX(0);
-  }
-
-  /* Модальные окна */
-  .imp-modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 12, 16, 0.86);
-    backdrop-filter: blur(8px);
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .imp-modal-bg.open {
-    display: flex;
-  }
-  .imp-modal-box {
-    background: #1a1d24;
-    border: 2px solid #c9a86a;
-    border-radius: 16px;
-    max-width: 520px;
-    width: 100%;
-    padding: 26px 22px;
-    position: relative;
-    color: #f0ede6;
-    text-align: center;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .imp-close {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    background: none;
-    border: 1px solid rgba(201, 168, 106, 0.4);
-    color: #c9a86a;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-  .imp-h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.9rem;
-    color: #c9a86a;
-    margin: 0 0 8px;
-  }
-
-  /* Список достижений */
-  .imp-ach-grid {
-    display: grid;
-    gap: 10px;
-    text-align: left;
-    margin-top: 16px;
-  }
-  .imp-ach-item {
-    background: #222630;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    opacity: 0.5;
-  }
-  .imp-ach-item.unlocked {
-    opacity: 1;
-    border-color: #c9a86a;
-    background: rgba(201, 168, 106, 0.1);
-  }
-
-  /* Блок QR и вкладыша в коробку */
-  .imp-qr-wrap {
-    background: #f4ebd8;
-    padding: 14px;
-    border-radius: 12px;
-    display: inline-block;
-    margin: 14px 0;
-    border: 3px double #8c734b;
-  }
-  .imp-action-btn {
-    background: #c9a86a;
-    color: #14161b;
-    border: none;
-    border-radius: 8px;
-    padding: 11px 18px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    margin: 5px;
-    text-decoration: none;
-    display: inline-block;
-  }
-  .imp-action-btn.outline {
-    background: transparent;
-    border: 1px solid #c9a86a;
-    color: #c9a86a;
-  }
-
-  /* Стили для печати вкладыша в коробку (размер карты 65x92 мм) */
-  #box-insert-print-area {
-    display: none;
-  }
-  @media print {
-    body.printing-insert * {
-      visibility: hidden !important;
-    }
-    body.printing-insert #box-insert-print-area,
-    body.printing-insert #box-insert-print-area * {
-      visibility: visible !important;
-    }
-    body.printing-insert #box-insert-print-area {
-      display: flex !important;
-      position: fixed;
-      top: 15mm;
-      left: 15mm;
-      gap: 10mm;
-    }
-    .print-card-insert {
-      width: 65mm;
-      height: 92mm;
-      border: 2px solid #222;
-      border-radius: 4mm;
-      padding: 4mm;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      color: #000 !important;
-      background: #fff !important;
-      font-family: 'Montserrat', sans-serif;
-    }
-  }
-</style>
-<!-- ============ МОДУЛЬ: ВКЛАДЫШ В ПЕЧАТЬ + P2P МУЛЬТИПЛЕЕР (PEERJS) ============ -->
-<script src="https://unpkg.com"></script>
-<style>
-  .imp-tools { position: fixed; bottom: 24px; left: 24px; z-index: 900; display: flex; gap: 10px; flex-wrap: wrap; }
-  @media (max-width: 768px) { .imp-tools { bottom: 78px; left: 14px; } }
-  .imp-btn-pill {
-    background: linear-gradient(135deg, #262a35 0%, #16181d 100%);
-    color: #c9a86a; border: 1px solid rgba(201, 168, 106, 0.65); border-radius: 14px;
-    padding: 10px 14px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
-    cursor: pointer; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55); display: flex; align-items: center; gap: 6px;
-  }
-  .imp-toast {
-    position: fixed; top: 20px; right: 20px; z-index: 10001;
-    background: linear-gradient(135deg, #26221a 0%, #16181d 100%);
-    border: 2px solid #c9a86a; border-radius: 12px; padding: 14px 18px;
-    display: flex; align-items: center; gap: 12px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
-    transform: translateX(140%); transition: transform 0.45s ease; max-width: 320px;
-    color: #f0ede6; font-family: 'Montserrat', sans-serif; pointer-events: none;
-  }
-  .imp-toast.show { transform: translateX(0); }
-  .imp-modal-bg {
-    position: fixed; inset: 0; background: rgba(10, 12, 16, 0.88); backdrop-filter: blur(8px);
-    z-index: 9999; display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .imp-modal-bg.open { display: flex; }
-  .imp-modal-box {
-    background: #1a1d24; border: 2px solid #c9a86a; border-radius: 16px; max-width: 580px; width: 100%;
-    padding: 24px 20px; position: relative; color: #f0ede6; text-align: center;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85); max-height: 92vh; overflow-y: auto;
-  }
-  .imp-close {
-    position: absolute; top: 12px; right: 14px; background: none;
-    border: 1px solid rgba(201, 168, 106, 0.4); color: #c9a86a;
-    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
-  }
-  .imp-h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: #c9a86a; margin: 0 0 8px; }
-  .mp-input {
-    background: #121419; border: 1px solid #8c734b; color: #f0ede6; padding: 10px 14px;
-    border-radius: 8px; font-size: 14px; width: 100%; max-width: 260px; margin: 6px auto; display: block;
-  }
-  .mp-btn {
-    background: #c9a86a; color: #14161b; border: none; border-radius: 8px; padding: 10px 18px;
-    font-weight: 700; font-size: 13px; cursor: pointer; margin: 5px;
-  }
-  .mp-btn.outline { background: transparent; border: 1px solid #c9a86a; color: #c9a86a; }
-  .mp-btn.red { background: #8c2d2d; color: #fff; }
-  .mp-btn.green { background: #2e5a44; color: #fff; }
-  .mp-players-bar {
-    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0;
-  }
-  .mp-player-chip {
-    background: #232732; border: 1px solid rgba(201, 168, 106, 0.3); border-radius: 8px;
-    padding: 6px 12px; font-size: 12px;
-  }
-  .mp-player-chip.active { border-color: #c9a86a; background: rgba(201, 168, 106, 0.18); font-weight: 700; }
-  .mp-card {
-    background: #f4ebd8; color: #241d15; border: 4px double #8c734b; border-radius: 12px;
-    padding: 18px; margin: 14px 0; text-align: center;
-  }
-  .mp-buzz-alert {
-    background: #8c2d2d; color: #fff; padding: 8px 12px; border-radius: 8px;
-    font-weight: 700; font-size: 13px; margin-bottom: 10px; display: none;
-  }
-
-  /* Ачивки и печать вкладыша */
-  .imp-ach-grid { display: grid; gap: 10px; text-align: left; margin-top: 16px; }
-  .imp-ach-item {
-    background: #222630; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;
-    padding: 12px 14px; display: flex; align-items: center; gap: 12px; opacity: 0.5;
-  }
-  .imp-ach-item.unlocked { opacity: 1; border-color: #c9a86a; background: rgba(201, 168, 106, 0.1); }
-  #box-insert-print-area { display: none; }
-  @media print {
-    body.printing-insert * { visibility: hidden !important; }
-    body.printing-insert #box-insert-print-area,
-    body.printing-insert #box-insert-print-area * { visibility: visible !important; }
-    body.printing-insert #box-insert-print-area {
-      display: flex !important; position: fixed; top: 15mm; left: 15mm; gap: 10mm;
-    }
-    .print-card-insert {
-      width: 65mm; height: 92mm; border: 2px solid #222; border-radius: 4mm; padding: 4mm;
-      box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;
-      text-align: center; color: #000 !important; background: #fff !important; font-family: 'Montserrat', sans-serif;
-    }
-  }
-</style>
-
-<!-- Кнопки в левом нижнем углу -->
-<div class="imp-tools">
-  <button type="button" class="imp-btn-pill" onclick="openImpModal('mp-modal')"><span>🌐</span> Мультиплеер (Телефоны)</button>
-  <button type="button" class="imp-btn-pill" onclick="openImpModal('imp-ach-modal')"><span>🏆</span> Награды (<span id="imp-ach-count">0</span>/5)</button>
-</div>
-
-<!-- Уведомление об ачивке -->
-<div class="imp-toast" id="imp-toast">
-  <div style="font-size:28px;" id="imp-toast-icon">🏆</div>
-  <div>
-    <div style="font-size:10px;text-transform:uppercase;color:#c9a86a;font-weight:700;">Достижение открыто!</div>
-    <div style="font-size:14px;font-weight:700;" id="imp-toast-title"></div>
-    <div style="font-size:11px;color:#b8b5ad;" id="imp-toast-desc"></div>
-  </div>
-</div>
-
-<!-- Окно Мультиплеера -->
-<!-- Окно Мультиплеера (В разработке) -->
-<div class="imp-modal-bg" id="mp-modal" onclick="if(event.target===this) closeImpModal('mp-modal')">
-  <div class="imp-modal-box">
-    <button type="button" class="imp-close" onclick="closeImpModal('mp-modal')">✕</button>
-    <div style="display:inline-block;border:1px solid #c9a86a;color:#c9a86a;padding:3px 12px;border-radius:20px;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">
-      Обновление 2.0 • В разработке
-    </div>
-    <h3 class="imp-h3">Сетевая дуэль по QR-коду</h3>
-    <p style="font-size:13.5px;color:#c7c4bc;line-height:1.55;margin:10px 0 18px;">
-      Мы готовим режим синхронной игры на 4 телефонах: вы сможете создавать закрытые комнаты, делать ставки на блеф и перехватывать ход прямо со своих экранов без единого устройства в центре стола.
-    </p>
-    <div style="background:rgba(201,168,106,0.08);border:1px dashed rgba(201,168,106,0.45);border-radius:10px;padding:14px;margin-bottom:16px;text-align:left;font-size:12.5px;color:#e6dec8;">
-      <div style="font-weight:700;color:#c9a86a;margin-bottom:6px;">Что появится в следующем обновлении:</div>
-      <div>• Вход в комнату за 2 секунды по QR-коду</div>
-      <div>• Кнопка «Знаю ответ!» с мгновенным сигналом ведущему</div>
-      <div>• Общая таблица рекордов и сезонные ранги</div>
-    </div>
-    <button type="button" class="mp-btn" onclick="closeImpModal('mp-modal')">Понятно, ждём релиз!</button>
-  </div>
-</div>
-
-<!-- Окно 2: Зал славы (Ачивки) -->
-<div class="imp-modal-bg" id="imp-ach-modal" onclick="if(event.target===this) closeImpModal('imp-ach-modal')">
-  <div class="imp-modal-box">
-    <button type="button" class="imp-close" onclick="closeImpModal('imp-ach-modal')">✕</button>
-    <h3 class="imp-h3">Зал славы и награды</h3>
-    <p style="font-size:12px;color:#b8b5ad;margin:0;">Ваш прогресс сохраняется автоматически в памяти браузера</p>
-    <div class="imp-ach-grid" id="imp-ach-list"></div>
-  </div>
-</div>
-
-<!-- Скрытый макет для печати вкладыша в коробку (лицо + оборот) -->
-<div id="box-insert-print-area">
-  <div class="print-card-insert">
-    <div style="font-size:9px;letter-spacing:1px;text-transform:uppercase;">862 – 1917 гг.</div>
-    <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;line-height:1.15;">РУСЬ — ИМПЕРИЯ:<br>КАРТОЧНАЯ ДУЭЛЬ</div>
-    <img id="imp-qr-print" src="qr.png" alt="QR" style="width:36mm;height:36mm;margin:0 auto;">
-    <div style="font-size:8px;line-height:1.3;">Сканируйте QR-код для входа в игру, таймера и энциклопедии</div>
-  </div>
-  <div class="print-card-insert" style="text-align:left;font-size:8.5px;line-height:1.35;">
-    <div style="text-align:center;font-weight:700;font-size:10px;border-bottom:1px solid #000;padding-bottom:2mm;">ПАМЯТКА ПО БАЛЛАМ</div>
-    <div>• <b>I. Даты:</b> 1 балл</div>
-    <div>• <b>II. Личности:</b> 1 балл</div>
-    <div>• <b>III. Термины:</b> 1–2 балла</div>
-    <div>• <b>IV. Причины:</b> 1–3 балла</div>
-    <div>• <b>Серия 3 побед:</b> +1 балл</div>
-    <div>• <b>Тайная грамота:</b> +3 балла</div>
-    <div>• <b>Подсказка эпохи:</b> −1 балл</div>
-    <div style="text-align:center;font-size:7.5px;border-top:1px solid #000;padding-top:1.5mm;">Карту зачитывает соперник!</div>
-  </div>
-</div>
-
-<script>
-(function() {
-  // Подгружаем библиотеку PeerJS для мультиплеера
-  var peerScript = document.createElement('script');
-    var peerScript = document.createElement('script');
-  peerScript.src = 'https://unpkg.com';
-  document.head.appendChild(peerScript);
-
-
-  // Добавляем кнопку печати вкладыша внутрь раздела печати на странице
-  var printSec = document.getElementById('print');
-  if (printSec) {
-    var btnWrap = document.createElement('div');
-    btnWrap.style.cssText = 'text-align:center;margin-top:16px;';
-    btnWrap.innerHTML = '<button type="button" class="mp-btn outline" onclick="printBoxInsert()">🖨️ Распечатать вкладыш в коробку с QR-кодом (65×92 мм)</button>';
-    printSec.appendChild(btnWrap);
-  }
-
-  var baseUrl = window.location.href.split('?')[0];
-  var qrApiBase = 'https://qrserver.com';
-  var qrPrint = document.getElementById('imp-qr-print')
-
-  window.openImpModal = function(id) {
-    if (id === 'imp-ach-modal') renderAchievements();
-    document.getElementById(id).classList.add('open');
-  };
-  window.closeImpModal = function(id) {
-    document.getElementById(id).classList.remove('open');
-  };
-  window.printBoxInsert = function() {
-    unlockAchievement('printer');
-    document.body.classList.add('printing-insert');
-    window.print();
-    setTimeout(function() { document.body.classList.remove('printing-insert'); }, 500);
-  };
-
-  // === ЛОГИКА P2P МУЛЬТИПЛЕЕРА (PEERJS) ===
-  var peer = null;
-  var isHost = false;
-  var connections = [];
-  var hostConn = null;
-  var startedFlag = false;
-  var mpState = {
-    players: [],
-    turnIdx: 0,
-    card: null,
-    revealed: false,
-    usedIds: [],
-    buzzName: ''
-  };
-
-  var urlParams = new URLSearchParams(window.location.search);
-  var roomFromUrl = urlParams.get('room');
-  if (roomFromUrl) {
-    document.getElementById('mp-join-code').value = roomFromUrl.toUpperCase();
-    setTimeout(function() { openImpModal('mp-modal'); }, 600);
-  }
-
-  function getMyName() {
-    var val = document.getElementById('mp-my-name').value.trim();
-    return val || ('Игрок ' + Math.floor(10 + Math.random() * 89));
-  }
-
-  window.mpCreateRoom = function() {
-    if (typeof Peer === 'undefined') {
-      document.getElementById('mp-status-msg').textContent = 'Библиотека сети ещё грузится или нет интернета.';
-      return;
-    }
-    var code = 'RUS-' + Math.floor(1000 + Math.random() * 9000);
-    var myName = getMyName();
-    document.getElementById('mp-status-msg').textContent = 'Создаём комнату...';
-
-    peer = new Peer(code);
-    peer.on('open', function(id) {
-      isHost = true;
-      mpState.players = [{ id: id, name: myName, score: 0 }];
-      document.getElementById('mp-lobby-setup').style.display = 'none';
-      document.getElementById('mp-waiting-room').style.display = 'block';
-      document.getElementById('mp-host-start-wrap').style.display = 'block';
-      document.getElementById('mp-room-code-display').textContent = id;
-
-      var joinLink = baseUrl.startsWith('http') ? (baseUrl + '?room=' + id) : id;
-      document.getElementById('mp-room-qr').src = qrApiBase + encodeURIComponent(joinLink);
-      renderMpLobby();
-      unlockAchievement('duelist');
-    });
-
-    peer.on('connection', function(conn) {
-      if (mpState.players.length >= 4) { conn.close(); return; }
-      connections.push(conn);
-      conn.on('data', function(data) {
-        if (data.type === 'join') {
-          mpState.players.push({ id: conn.peer, name: data.name, score: 0 });
-          broadcastState();
-          renderMpLobby();
-        } else if (data.type === 'buzz') {
-          mpState.buzzName = data.name;
-          broadcastState();
-          renderMpBoard();
-        }
-      });
-    });
-  };
-
-  window.mpJoinRoom = function() {
-    var code = document.getElementById('mp-join-code').value.trim().toUpperCase();
-    if (!code) {
-      document.getElementById('mp-status-msg').textContent = 'Введите код комнаты!';
-      return;
-    }
-    var myName = getMyName();
-    document.getElementById('mp-status-msg').textContent = 'Подключаемся к ' + code + '...';
-
-    peer = new Peer();
-    peer.on('open', function() {
-      isHost = false;
-      hostConn = peer.connect(code);
-      hostConn.on('open', function() {
-        hostConn.send({ type: 'join', name: myName });
-        document.getElementById('mp-lobby-setup').style.display = 'none';
-        document.getElementById('mp-waiting-room').style.display = 'block';
-        document.getElementById('mp-guest-wait-msg').style.display = 'block';
-        document.getElementById('mp-room-code-display').textContent = code;
-        document.getElementById('mp-qr-container').style.display = 'none';
-        unlockAchievement('duelist');
-      });
-      hostConn.on('data', function(data) {
-        if (data.type === 'state') {
-          mpState = data.state;
-          if (data.started) {
-            document.getElementById('mp-waiting-room').style.display = 'none';
-            document.getElementById('mp-game-board').style.display = 'block';
-            renderMpBoard();
-          } else {
-            renderMpLobby();
-          }
-        }
-      });
-    });
-  };
-
-  function broadcastState() {
-    connections.forEach(function(c) {
-      if (c.open) c.send({ type: 'state', state: mpState, started: startedFlag });
-    });
-  }
-
-  function renderMpLobby() {
-    var box = document.getElementById('mp-lobby-players');
-    box.innerHTML = mpState.players.map(function(p, i) {
-      return '<div class="mp-player-chip">' + (i === 0 ? '👑 ' : '⚔️ ') + p.name + '</div>';
-    }).join('');
-  }
-
-  window.mpStartMatch = function() {
-    startedFlag = true;
-    mpState.turnIdx = 0;
-    document.getElementById('mp-waiting-room').style.display = 'none';
-    document.getElementById('mp-game-board').style.display = 'block';
-    broadcastState();
-    renderMpBoard();
-  };
-
-  window.mpDrawCard = function(catName, maxPts) {
-    if (!isHost) return;
-    var allList = typeof CARDS !== 'undefined' ? CARDS : [];
-    var pool = allList.filter(function(c) {
-      return c.category.toLowerCase().indexOf(catName.toLowerCase().slice(0, 5)) !== -1 && mpState.usedIds.indexOf(c.id) === -1;
-    });
-    if (!pool.length) { alert('В этой стопке закончились карты!'); return; }
-    var chosen = pool[Math.floor(Math.random() * pool.length)];
-    mpState.usedIds.push(chosen.id);
-    mpState.card = {
-      id: chosen.id,
-      cat: chosen.category,
-      pts: maxPts,
-      q: chosen.question,
-      a: chosen.answer,
-      exp: chosen.explanation
-    };
-    mpState.revealed = false;
-    mpState.buzzName = '';
-    broadcastState();
-    renderMpBoard();
-  };
-
-  window.mpRevealAnswer = function() {
-    if (!isHost || !mpState.card) return;
-    mpState.revealed = true;
-    broadcastState();
-    renderMpBoard();
-  };
-
-  window.mpAwardPoints = function(pts) {
-    if (!isHost) return;
-    mpState.players[mpState.turnIdx].score += pts;
-    if (mpState.players[mpState.turnIdx].score >= 15) {
-      alert('Победа! ' + mpState.players[mpState.turnIdx].name + ' набрал ' + mpState.players[mpState.turnIdx].score + ' баллов!');
-    }
-    mpState.turnIdx = (mpState.turnIdx + 1) % mpState.players.length;
-    mpState.card = null;
-    mpState.revealed = false;
-    mpState.buzzName = '';
-    broadcastState();
-    renderMpBoard();
-  };
-
-  window.mpSendBuzz = function() {
-    var me = getMyName();
-    if (!isHost && hostConn && hostConn.open) {
-      hostConn.send({ type: 'buzz', name: me });
-    }
-  };
-
-    function renderMpBoard() {
-    var pBox = document.getElementById('mp-game-players');
-    pBox.innerHTML = '';
-    mpState.players.forEach(function(p, i) {
-      var chip = document.createElement('div');
-      chip.className = 'mp-player-chip' + (i === mpState.turnIdx ? ' active' : '');
-      chip.textContent = p.name + ': ' + p.score;
-      pBox.appendChild(chip);
-    });
-
-    var buzzEl = document.getElementById('mp-buzz-box');
-    if (mpState.buzzName) {
-      buzzEl.style.display = 'block';
-      buzzEl.textContent = '⚡ ' + mpState.buzzName + ' нажал кнопку ответа!';
-    } else {
-      buzzEl.style.display = 'none';
-    }
-
-    document.getElementById('mp-host-decks').style.display = (isHost && !mpState.card) ? 'block' : 'none';
-    document.getElementById('mp-host-controls').style.display = (isHost && mpState.card) ? 'block' : 'none';
-    document.getElementById('mp-guest-controls').style.display = (!isHost && mpState.card && !mpState.revealed) ? 'block' : 'none';
-
-    if (mpState.card) {
-      document.getElementById('mp-card-cat').textContent = '№' + mpState.card.id + ' • ' + mpState.card.cat + ' (до ' + mpState.card.pts + ' б.)';
-      document.getElementById('mp-card-q').textContent = mpState.card.q;
-      if (mpState.revealed) {
-        document.getElementById('mp-card-a-wrap').style.display = 'block';
-        document.getElementById('mp-card-a').textContent = mpState.card.a;
-        document.getElementById('mp-card-exp').textContent = mpState.card.exp;
-        if (isHost) {
-          document.getElementById('mp-btn-reveal').style.display = 'none';
-          document.getElementById('mp-score-btns').style.display = 'block';
-          document.getElementById('mp-btn-pts2').style.display = mpState.card.pts >= 2 ? 'inline-block' : 'none';
-          document.getElementById('mp-btn-pts3').style.display = mpState.card.pts >= 3 ? 'inline-block' : 'none';
-        }
-      } else {
-        document.getElementById('mp-card-a-wrap').style.display = 'none';
-        if (isHost) {
-          document.getElementById('mp-btn-reveal').style.display = 'inline-block';
-          document.getElementById('mp-score-btns').style.display = 'none';
-        }
-      }
-    } else {
-      document.getElementById('mp-card-cat').textContent = 'ХОДИТ: ' + mpState.players[mpState.turnIdx].name.toUpperCase();
-      document.getElementById('mp-card-q').textContent = isHost ? 'Выберите категорию выше, чтобы открыть карту для всех.' : 'Ведущий выбирает следующую карточку...';
-      document.getElementById('mp-card-a-wrap').style.display = 'none';
-    }
-  }
-
-  var ACHIEVEMENTS = [
-    { id: 'first_visit', icon: '📜', title: 'Летописец Нестор', desc: 'Открыть архив и начать изучение истории России' },
-    { id: 'reader', icon: '🏛️', title: 'Хранитель музея', desc: 'Изучить исторические статьи в разделе Энциклопедии' },
-    { id: 'era_master', icon: '⏳', title: 'Властелин времени', desc: 'Набрать серию из 3 верных ответов в мини-игре «Битва эпох»' },
-    { id: 'duelist', icon: '⚔️', title: 'Полководец дуэли', desc: 'Запустить игровую партию или сетевую комнату' },
-    { id: 'printer', icon: '🖨️', title: 'Мастер печатного двора', desc: 'Подготовить к печати вкладыш с QR-кодом для коробки' }
-  ];
-  var unlocked = JSON.parse(localStorage.getItem('rus_duel_ach') || '{}');
-
-  window.unlockAchievement = function(id) {
-    if (unlocked[id]) return;
-    var ach = ACHIEVEMENTS.find(function(a) { return a.id === id; });
-    if (!ach) return;
-    unlocked[id] = true;
-    localStorage.setItem('rus_duel_ach', JSON.stringify(unlocked));
-    renderAchievements();
-    document.getElementById('imp-toast-icon').textContent = ach.icon;
-    document.getElementById('imp-toast-title').textContent = ach.title;
-    document.getElementById('imp-toast-desc').textContent = ach.desc;
-    var toast = document.getElementById('imp-toast');
-    toast.classList.add('show');
-    setTimeout(function() { toast.classList.remove('show'); }, 4000);
-  };
-
-  function renderAchievements() {
-    var countEl = document.getElementById('imp-ach-count');
-    if (countEl) countEl.textContent = Object.keys(unlocked).length;
-    var list = document.getElementById('imp-ach-list');
-    if (!list) return;
-    list.innerHTML = '';
-    ACHIEVEMENTS.forEach(function(a) {
-      var isDone = !!unlocked[a.id];
-      var item = document.createElement('div');
-      item.className = 'imp-ach-item' + (isDone ? ' unlocked' : '');
-
-      var iconDiv = document.createElement('div');
-      iconDiv.style.fontSize = '24px';
-      iconDiv.textContent = isDone ? a.icon : '🔒';
-
-      var textDiv = document.createElement('div');
-      var titleDiv = document.createElement('div');
-      titleDiv.style.cssText = 'font-weight:700;font-size:14px;color:#c9a86a;';
-      titleDiv.textContent = a.title;
-
-      var descDiv = document.createElement('div');
-      descDiv.style.cssText = 'font-size:12px;color:#b8b5ad;';
-      descDiv.textContent = a.desc;
-
-      textDiv.appendChild(titleDiv);
-      textDiv.appendChild(descDiv);
-      item.appendChild(iconDiv);
-      item.appendChild(textDiv);
-      list.appendChild(item);
-    });
-  }
-
-  setTimeout(function() { unlockAchievement('first_visit'); }, 1500);
-  renderAchievements();
-
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('#encyclopedia')) unlockAchievement('reader');
-    if (e.target.closest('#duel')) unlockAchievement('duelist');
-    var streakEl = document.getElementById('eb-streak-val');
-    if (streakEl && parseInt(streakEl.textContent, 10) >= 3) unlockAchievement('era_master');
-  }, { passive: true });
-})();
-</script>
-<div id="pause-curtain">
-  <div style="font-size:48px;margin-bottom:10px;">⏳</div>
-  <h3 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#c9a86a;margin:0 0 8px;">Партия на паузе</h3>
-  <p style="font-size:14px;color:#b8b5ad;max-width:400px;margin:0 0 22px;">Таймер остановлен, а карточка скрыта от взглядов соперников.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-    <button type="button" class="mp-btn" onclick="toggleGamePause()">▶ Продолжить игру</button>
-    <button type="button" class="mp-btn red" onclick="abortToSettings()">⚙️ В настройки / Сбросить</button>
-  </div>
-</div>
-<!-- ============ РАЗВЁРТКА КОРОБКИ ДЛЯ ПЕЧАТИ (А4) ============ -->
-<style>
-  #box-template-print-area {
-    display: none;
-  }
-
-  @media print {
-    body.printing-box * {
-      visibility: hidden !important;
-    }
-    body.printing-box #box-template-print-area,
-    body.printing-box #box-template-print-area * {
-      visibility: visible !important;
-    }
-    body.printing-box #box-template-print-area {
-      display: flex !important;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: fixed;
-      inset: 0;
-      background: #fff !important;
-      color: #000 !important;
-      font-family: 'Montserrat', sans-serif;
-    }
-
-    /* Сетка развёртки коробки (общий размер ~178 x 155 мм — идеально на А4) */
-    .tuck-box-grid {
-      display: grid;
-      grid-template-columns: 12mm 15mm 68mm 15mm 68mm;
-      grid-template-rows: 14mm 15mm 95mm 15mm 14mm;
-      margin: 0 auto;
-    }
-
-    .tb-cell {
-      box-sizing: border-box;
-      position: relative;
-    }
-
-    /* Лицевая сторона (Колонка 3, Ряд 3) */
-    .tb-front {
-      grid-column: 3;
-      grid-row: 3;
-      border-top: 1.5px dashed #444;
-      border-bottom: 1.5px dashed #444;
-      border-left: 1.5px dashed #444;
-      border-right: 1.5px dashed #444;
-      padding: 6mm 4mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      background: #fdfaf2 !important;
-    }
-
-    /* Обратная сторона (Колонка 5, Ряд 3) */
-    .tb-back {
-      grid-column: 5;
-      grid-row: 3;
-      border: 1.5px dashed #444;
-      border-right: 2px solid #000;
-      padding: 5mm 4mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      background: #fdfaf2 !important;
-    }
-
-    /* Боковые корешки (Колонки 2 и 4, Ряд 3) */
-    .tb-side-l {
-      grid-column: 2;
-      grid-row: 3;
-      border-top: 2px solid #000;
-      border-bottom: 2px solid #000;
-      border-left: 1.5px dashed #444;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f5eedc !important;
-    }
-    .tb-side-r {
-      grid-column: 4;
-      grid-row: 3;
-      border-top: 2px solid #000;
-      border-bottom: 2px solid #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f5eedc !important;
-    }
-    .tb-spine-text {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: #222 !important;
-    }
-
-    /* Клапан для склейки слева (Колонка 1, Ряд 3) */
-    .tb-glue-tab {
-      grid-column: 1;
-      grid-row: 3;
-      border: 2px solid #000;
-      border-right: none;
-      border-radius: 4mm 0 0 4mm;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 8px;
-      color: #666 !important;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-    }
-
-    /* Верхняя и нижняя крышки (Колонка 3, Ряды 2 и 4) */
-    .tb-top-lid {
-      grid-column: 3;
-      grid-row: 2;
-      border-left: 2px solid #000;
-      border-right: 2px solid #000;
-      border-top: 1.5px dashed #444;
-      background: #f5eedc !important;
-    }
-    .tb-top-tuck {
-      grid-column: 3;
-      grid-row: 1;
-      border: 2px solid #000;
-      border-bottom: none;
-      border-radius: 5mm 5mm 0 0;
-    }
-    .tb-bot-lid {
-      grid-column: 3;
-      grid-row: 4;
-      border-left: 2px solid #000;
-      border-right: 2px solid #000;
-      border-bottom: 1.5px dashed #444;
-      background: #f5eedc !important;
-    }
-    .tb-bot-tuck {
-      grid-column: 3;
-      grid-row: 5;
-      border: 2px solid #000;
-      border-top: none;
-      border-radius: 0 0 5mm 5mm;
-    }
-
-    /* Боковые пыльники (Колонки 2 и 4, Ряды 2 и 4) */
-    .tb-dust-tl { grid-column: 2; grid-row: 2; border: 2px solid #000; border-bottom: none; border-radius: 3mm 0 0 0; }
-    .tb-dust-tr { grid-column: 4; grid-row: 2; border: 2px solid #000; border-bottom: none; border-radius: 0 3mm 0 0; }
-    .tb-dust-bl { grid-column: 2; grid-row: 4; border: 2px solid #000; border-top: none; border-radius: 0 0 0 3mm; }
-    .tb-dust-br { grid-column: 4; grid-row: 4; border: 2px solid #000; border-top: none; border-radius: 0 0 3mm 0; }
-  }
-</style>
-
-<!-- Макет развёртки коробки для принтера -->
-<div id="box-template-print-area">
-  <div style="font-size:10px;color:#555;margin-bottom:6mm;">
-    Режьте по <b>сплошным</b> линиям • Сгибайте по <b>пунктирным</b> • Склейте левый клапан с правым краем
-  </div>
-
-  <div class="tuck-box-grid">
-    <!-- Верхние клапаны -->
-    <div class="tb-cell tb-top-tuck"></div>
-    <div class="tb-cell tb-dust-tl"></div>
-    <div class="tb-cell tb-top-lid"></div>
-    <div class="tb-cell tb-dust-tr"></div>
-
-    <!-- Основной ряд -->
-    <div class="tb-cell tb-glue-tab">КЛЕИТЬ СЮДА</div>
-    <div class="tb-cell tb-side-l"><span class="tb-spine-text">РУСЬ — ИМПЕРИЯ • 862–1917</span></div>
-
-    <div class="tb-cell tb-front">
-      <div style="font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:#6e5735;border-bottom:1px solid #8c734b;padding-bottom:2mm;width:100%;">
-        ИСТОРИЧЕСКАЯ ВИКТОРИНА
-      </div>
-      <div style="border:2px double #8c734b;padding:4mm 2mm;width:100%;box-sizing:border-box;">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;line-height:1.1;color:#1f1912;">
-          РУСЬ —<br>ИМПЕРИЯ
-        </div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:1px;color:#8c2d2d;margin-top:2mm;">
-          КАРТОЧНАЯ ДУЭЛЬ
-        </div>
-      </div>
-      <div style="font-size:8.5px;color:#3d3224;line-height:1.3;">
-        <b>32 карточки</b> • 4 эпохи<br>862 – 1917 гг.
-      </div>
-    </div>
-
-    <div class="tb-cell tb-side-r"><span class="tb-spine-text">КАРТОЧНАЯ ДУЭЛЬ • 32 КАРТЫ</span></div>
-
-    <div class="tb-cell tb-back">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:#1f1912;">
-        О НАСТОЛЬНОЙ ИГРЕ
-      </div>
-      <div style="font-size:7.5px;line-height:1.35;color:#2c241b;">
-        Проверьте знание ключевых дат, правителей, терминов и причин главных событий истории России.
-      </div>
-      <img id="box-qr-img" src="qr.png" alt="QR" style="width:28mm;height:28mm;border:1px solid #8c734b;padding:1mm;">
-      <div style="font-size:7px;color:#555;line-height:1.25;">
-        Наведите камеру для запуска таймера, правил и энциклопедии<br><b>1–4 игрока • 12+</b>
-      </div>
-    </div>
-
-    <!-- Нижние клапаны -->
-    <div class="tb-cell tb-dust-bl"></div>
-    <div class="tb-cell tb-bot-lid"></div>
-    <div class="tb-cell tb-dust-br"></div>
-    <div class="tb-cell tb-bot-tuck"></div>
-  </div>
-</div>
-
-<script>
-(function() {
-  // Добавляем кнопку печати коробки в раздел печати на сайте
-  var printSec = document.getElementById('print');
-  if (printSec) {
-    var boxBtnWrap = document.createElement('div');
-    boxBtnWrap.style.cssText = 'text-align:center;margin-top:10px;';
-    var bBtn = document.createElement('button');
-    bBtn.type = 'button';
-    bBtn.className = 'mp-btn';
-    bBtn.textContent = '📦 Распечатать развёртку коробки для карт (1 лист А4)';
-    bBtn.onclick = function() { window.printDeckBox(); };
-    boxBtnWrap.appendChild(bBtn);
-    printSec.appendChild(boxBtnWrap);
-  }
-
-  // Подставляем актуальный QR-код на заднюю стенку коробки
-  var baseUrl = window.location.href.split('?')[0];
-  var targetUrl = baseUrl.startsWith('http') ? baseUrl : 'https://github.com';
-  var boxQr = document.getElementById('box-qr-img');
-  
-
-  window.printDeckBox = function() {
-    if (typeof window.unlockAchievement === 'function') window.unlockAchievement('printer');
-    document.body.classList.add('printing-box');
-    window.print();
-    setTimeout(function() {
-      document.body.classList.remove('printing-box');
-    }, 500);
-  };
-})();
-</script>
-<style>
-  @media print {
-    .imp-tools,
-    .eb-fab,
-    .mobile-dock,
-    .imp-toast,
-    .imp-modal-bg,
-    #gold-scroll-line,
-    #candle-aura,
-    #pause-curtain,
-    #match-control-bar {
-      display: none !important;
-      visibility: hidden !important;
-    }
-  }
-</style>
 </body>
 </html>
